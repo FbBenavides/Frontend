@@ -1,0 +1,304 @@
+.entrepreneurs-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-card);
+  margin-top: 0;
+}
+
+.entrepreneurs-table td:nth-child(1) {
+  font-weight: 500;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.entrepreneurs-table td:nth-child(2),
+.entrepreneurs-table th:nth-child(2) {
+  white-space: nowrap;
+  width: 1px;
+}
+
+.entrepreneurs-table td:nth-child(3),
+.entrepreneurs-table th:nth-child(3) {
+  color: var(--t2);
+  white-space: nowrap;
+  width: 1px;
+}
+
+.entrepreneurs-table th:nth-child(4),
+.entrepreneurs-table td:nth-child(4),
+.entrepreneurs-table th:nth-child(5),
+.entrepreneurs-table td:nth-child(5) {
+  width: 1px;
+  white-space: nowrap;
+}
+
+.entrepreneurs-table thead tr {
+  border-bottom: 1px solid var(--border-strong, #d1d5db);
+}
+
+.entrepreneurs-table th {
+  padding: 0.625rem 0.875rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--t2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  background: var(--bg);
+}
+
+.entrepreneurs-table td {
+  padding: 0.75rem 0.875rem;
+  color: var(--t1);
+  font-size: 0.8125rem;
+  vertical-align: middle;
+}
+
+.entrepreneurs-table tbody tr {
+  border-bottom: 1px solid var(--border-strong, #d1d5db);
+  transition: background 0.1s;
+}
+
+.entrepreneurs-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.entrepreneurs-table tbody tr:hover {
+  background: var(--bg, #f3f4f6);
+}
+
+.entrepreneurs-table .table-actions {
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+}
+
+.entrepreneurs-table .table-actions .edit-entrepreneur-button {
+  width: auto;
+  padding: 0.4375rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.entrepreneurs-table .table-actions .view-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.entrepreneurs-table .table-actions .toggle-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Ver Detalles */
+.entrepreneurs-table .table-actions button.view {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.4375rem 0.75rem;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  color: #475569;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  white-space: nowrap;
+}
+.entrepreneurs-table .table-actions button.view:hover {
+  background-color: #e2e8f0;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+/* Activar/Inactivar */
+.entrepreneurs-table .table-actions button.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.4375rem 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.entrepreneurs-table .table-actions button.toggle.active {
+  background-color: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+.entrepreneurs-table .table-actions button.toggle.active:hover {
+  background-color: #fee2e2;
+  border-color: #fca5a5;
+}
+.entrepreneurs-table .table-actions button.toggle.inactive {
+  background-color: #d1fae5;
+  color: #065f46;
+  border-color: #6ee7b7;
+}
+.entrepreneurs-table .table-actions button.toggle.inactive:hover {
+  background-color: #a7f3d0;
+  border-color: #34d399;
+}
+
+/* Rechazar */
+.entrepreneurs-table .table-actions button.reject {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.4375rem 0.75rem;
+  background-color: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  white-space: nowrap;
+}
+.entrepreneurs-table .table-actions button.reject:hover {
+  background-color: #fee2e2;
+  border-color: #fca5a5;
+}
+
+/* Aprobar */
+.entrepreneurs-table .table-actions button.approve {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.4375rem 0.75rem;
+  background-color: #52AC83;
+  color: white;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  white-space: nowrap;
+}
+.entrepreneurs-table .table-actions button.approve:hover {
+  background-color: #3d9068;
+}
+
+/* ===== WRAPPER ===== */
+.entrepreneurs-table-wrap {
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  border-radius: var(--r, 12px);
+  border: 1px solid var(--border-strong, #d1d5db);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Laptops pequeños */
+@media (max-width: 1024px) {
+  .entrepreneurs-table th,
+  .entrepreneurs-table td {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .entrepreneurs-table .table-actions button {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* Tablets y smartphones: scroll horizontal */
+@media (max-width: 768px) {
+  .entrepreneurs-table-wrap {
+    touch-action: pan-x pan-y;
+  }
+
+  .entrepreneurs-table {
+    min-width: 600px;
+  }
+
+  .entrepreneurs-table th,
+  .entrepreneurs-table td {
+    padding: 0.5rem 0.625rem;
+    font-size: 0.75rem;
+  }
+
+  .entrepreneurs-table .table-actions {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+  }
+
+  .entrepreneurs-table .table-actions button {
+    padding: 0.375rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .entrepreneurs-table .view-icon,
+  .entrepreneurs-table .toggle-icon {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 480px) {
+  .entrepreneurs-table {
+    min-width: 540px;
+  }
+
+  .entrepreneurs-table th,
+  .entrepreneurs-table td {
+    padding: 0.375rem 0.5rem;
+    font-size: 0.6875rem;
+  }
+
+  .entrepreneurs-table .table-actions button {
+    padding: 0.3125rem 0.4375rem;
+    font-size: 0.6875rem;
+  }
+}
+
+/* Smartphones pequeños */
+@media (max-width: 320px) {
+  .entrepreneurs-table {
+    min-width: 500px;
+  }
+}
+
+/* ── Dark mode ── */
+[data-theme="dark"] .entrepreneurs-table .table-actions button.view {
+  background-color: #3a3a3c;
+  border-color: rgba(255,255,255,0.1);
+  color: #d1d1d6;
+}
+[data-theme="dark"] .entrepreneurs-table .table-actions button.view:hover {
+  background-color: #48484a;
+  color: #f5f5f7;
+}
+[data-theme="dark"] .entrepreneurs-table .table-actions button.toggle.active {
+  background-color: rgba(220,38,38,0.15);
+  border-color: rgba(248,113,113,0.3);
+  color: #f87171;
+}
+[data-theme="dark"] .entrepreneurs-table .table-actions button.toggle.inactive {
+  background-color: rgba(6,95,70,0.2);
+  border-color: rgba(52,211,153,0.3);
+  color: #34d399;
+}
+[data-theme="dark"] .entrepreneurs-table .table-actions button.reject {
+  background-color: rgba(220,38,38,0.15);
+  border-color: rgba(248,113,113,0.3);
+  color: #f87171;
+}
+

@@ -1,0 +1,174 @@
+/* AuditPage.css — mismo patrón que EntrepreneurDashboardPage */
+
+.audit-dashboard {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--t1);
+}
+
+/* ── Header ── */
+.audit-dashboard__header {
+  flex-shrink: 0;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-strong, #d1d5db);
+  padding: 0 1.5rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+}
+
+.audit-dashboard__header-inner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.audit-dashboard__header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.audit-dashboard__header-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #4CAF8C;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.audit-dashboard__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--t1);
+  margin: 0;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+/* ── Main ── */
+.audit-dashboard__main {
+  padding: 1rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-section-gap, 24px);
+}
+
+/* ── Action Bar (filtros) ── */
+.audit-dashboard__action-bar {
+  flex-shrink: 0;
+  background: var(--bg-card);
+  border-radius: var(--r, 12px);
+  border: 1px solid var(--border-strong, #d1d5db);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* ── KPI cards placeholder — evita CLS cuando llegan los datos ── */
+.audit-dashboard__kpi-placeholder {
+  min-height: 96px;
+}
+
+/* ── Tabla card ── */
+.audit-dashboard__table-card {
+  background: var(--bg-card);
+  border-radius: var(--r, 12px);
+  border: 1px solid var(--border-strong, #d1d5db);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  min-height: 300px;
+}
+
+/* ── Error banner ── */
+.audit-page__error-banner {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: #b91c1c;
+}
+
+.audit-page__error-banner button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #b91c1c;
+  padding: 0;
+  font-family: inherit;
+}
+
+/* ── Responsive ── */
+
+/* ≤768px: tablet — scroll vertical en main-scroll del layout padre */
+@media (max-width: 768px) {
+  .audit-dashboard__main { padding: 0.75rem 1rem; }
+
+  .audit-dashboard__header  { padding: 0 1rem; }
+  .audit-dashboard__action-bar { gap: 0.5rem; align-items: center; }
+
+  /* Dropdown Módulo + Dropdown Acción lado a lado (fila 1) */
+  .audit-dashboard__action-bar > .audit-dropdown:nth-child(1),
+  .audit-dashboard__action-bar > .audit-dropdown:nth-child(2) {
+    flex: 1 1 calc(50% - 0.25rem);
+  }
+
+  /* Dropdown Rol: fila completa (fila 2) */
+  .audit-dashboard__action-bar > .audit-dropdown:nth-child(3) {
+    flex: 1 1 100%;
+  }
+
+  /* Ocultar label "Fecha:" y separador "—" */
+  .audit-dashboard__action-bar .audit-filter-label,
+  .audit-dashboard__action-bar .audit-filter-date-sep { display: none; }
+
+  /* Fechas lado a lado (fila 3) */
+  .audit-dashboard__action-bar .audit-date-input {
+    flex: 1 1 calc(50% - 0.25rem);
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  /* Limpiar + Exportar lado a lado (fila 4) */
+  .audit-dashboard__action-bar .audit-filter-clear { flex: 1; text-align: center; }
+  .audit-dashboard__action-bar .audit-btn-export   { flex: 1; justify-content: center; }
+}
+
+/* ≤480px: mobile — cada control en su propia fila */
+@media (max-width: 480px) {
+  .audit-dashboard__main { padding: 0.5rem 0.75rem; }
+
+  .audit-dashboard__header { height: 48px; padding: 0 0.75rem; }
+  .audit-dashboard__title  { font-size: 0.875rem; }
+  .audit-dashboard__action-bar { padding: 0.5rem 0.625rem; }
+
+  /* Todos los dropdowns: fila completa */
+  .audit-dashboard__action-bar > .audit-dropdown:nth-child(1),
+  .audit-dashboard__action-bar > .audit-dropdown:nth-child(2) {
+    flex: 1 1 100%;
+  }
+}
+
+/* ── Dark mode ── */
+[data-theme="dark"] .audit-page__error-banner {
+  background: rgba(153,27,27,0.15);
+  border-color: rgba(239,68,68,0.25);
+  color: #fca5a5;
+}
+[data-theme="dark"] .audit-page__error-banner button { color: #fca5a5; }

@@ -1,0 +1,376 @@
+/* ═══════════════════════════════════════════════════
+   NEWSLETTER | Suscripción al boletín
+   Sección crema (--paper) separada por borde --stone.
+   Formulario como tarjeta blanca (--w) con borde piedra.
+   Inputs crema con foco verde; botón oscuro → verde.
+   El .section global provee padding y max-width interior.
+   ═══════════════════════════════════════════════════ */
+
+/* ── Newsletter | Sección contenedora ── */
+.newsletter {
+  background: var(--paper);
+  border-top: 1px solid var(--stone);
+  padding: 6rem 5.5rem;
+}
+
+/* ── Newsletter | Layout 2 columnas: encabezado izquierda, formulario derecha ── */
+.nlLayout {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+/* ── Newsletter | Kicker de sección ── */
+.nlKicker {
+  font-family: var(--fn-d);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--g);
+  margin-bottom: 0.5rem;
+}
+
+/* ── Newsletter | Título principal (columna izquierda) ── */
+.nlTitle {
+  margin: 0 0 1rem;
+  font-family: var(--fn-s);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--dk);
+}
+
+.nlTitle em {
+  font-style: italic;
+}
+
+/* ── Newsletter | Texto introductorio ── */
+.nlLead {
+  margin: 0;
+  font-family: var(--fn-s);
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.75;
+  color: var(--mid);
+}
+
+/* ── Newsletter | Mensaje de éxito ── */
+.newsletterSuccess {
+  max-width: 640px;
+  margin: 0 auto 1.2rem;
+  padding: 1rem 1.5rem;
+  background: rgba(82, 172, 131, 0.08);
+  border: 1.5px solid rgba(82, 172, 131, 0.25);
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* ── Newsletter | Mensaje de éxito | Texto ── */
+.newsletterSuccess p {
+  margin: 0;
+  font-family: var(--fn-s);
+  font-size: 0.88rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--g);
+}
+
+/* ═══════════════════════════════════════════════════
+   NEWSLETTER | Formulario
+   Tarjeta blanca con borde --stone. Dos columnas
+   para nombre/apellido, fila plena para email,
+   idioma, consentimiento y botón.
+   ═══════════════════════════════════════════════════ */
+
+/* ── Newsletter | Formulario | Tarjeta contenedora ── */
+.newsletterForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 2rem;
+  background: var(--w);
+  border: 1.5px solid var(--stone);
+  border-radius: 14px;
+}
+
+/* ── Newsletter | Formulario | Fila de 2 columnas (nombre / apellido) ── */
+.nlRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+
+/* ── Newsletter | Formulario | Wrapper de campo con error inline ── */
+.nlField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* ── Newsletter | Formulario | Label de campo ── */
+.nlLabel {
+  font-family: var(--fn-d);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--dk);
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+/* ── Newsletter | Formulario | Asterisco campo obligatorio ── */
+.nlRequired {
+  color: #dc2626;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ── Newsletter | Formulario | Leyenda campos obligatorios ── */
+.nlRequiredLegend {
+  font-family: var(--fn-s);
+  font-size: 0.72rem;
+  color: var(--mid);
+  margin: 0 0 0.25rem 0;
+  text-align: right;
+}
+
+/* ── Newsletter | Formulario | Error inline por campo ── */
+.nlFieldError {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #dc2626;
+  line-height: 1.5;
+}
+
+/* ── Newsletter | Formulario | Fila info (mínimo + contador) ── */
+.nlFieldInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.125rem;
+}
+
+/* ── Newsletter | Formulario | Texto mínimo de caracteres ── */
+.nlMinLength {
+  font-family: var(--fn-s);
+  font-size: 0.7rem;
+  color: var(--mid);
+}
+
+/* ── Newsletter | Formulario | Contador de caracteres ── */
+.nlCharCount {
+  font-family: var(--fn-s);
+  font-size: 0.7rem;
+  color: var(--mid);
+  text-align: right;
+}
+
+.nlCharCountWarning {
+  color: #d97706;
+}
+
+.nlCharCountError {
+  color: #dc2626;
+}
+
+/* ── Newsletter | Formulario | Campo base ── */
+.newsletterInput {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--stone);
+  border-radius: 7px;
+  font-family: var(--fn-d);
+  font-size: 0.84rem;
+  color: var(--dk);
+  background: var(--paper);
+  outline: none;
+  transition: border-color .2s, background .2s;
+  box-sizing: border-box;
+}
+
+/* ── Newsletter | Formulario | Textarea para nombre y apellido ── */
+.newsletterTextarea {
+  height: 68px;
+  padding: 11px 14px;
+  resize: none;
+  line-height: 1.4;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  overflow-y: auto;
+}
+
+/* ── Newsletter | Formulario | Campo | Placeholder ── */
+.newsletterInput::placeholder {
+  color: var(--faint);
+}
+
+/* ── Newsletter | Formulario | Campo | Estado focus ── */
+.newsletterInput:focus {
+  border-color: var(--g);
+  background: var(--w);
+}
+
+/* ── Newsletter | Formulario | Campo | Estado error ── */
+.newsletterInput.error {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+/* ── Newsletter | Formulario | Selector de idioma | Select ── */
+.newsletterLanguageSelect {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--stone);
+  border-radius: 7px;
+  font-family: var(--fn-d);
+  font-size: 0.84rem;
+  color: var(--dk);
+  background: var(--paper);
+  outline: none;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+
+/* ── Newsletter | Formulario | Selector de idioma | Estado focus ── */
+.newsletterLanguageSelect:focus {
+  border-color: var(--g);
+  background: var(--w);
+}
+
+/* ── Newsletter | Formulario | Botón base ── */
+.newsletterBtn {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  padding: 0 2rem;
+  border: none;
+  border-radius: 7px;
+  font-family: var(--fn-d);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--paper);
+  background: var(--dk);
+  cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+
+/* ── Newsletter | Formulario | Botón | Estado hover ── */
+.newsletterBtn:hover {
+  background: var(--g);
+  transform: translateY(-1px);
+}
+
+/* ── Newsletter | Formulario | Botón | Estado activo ── */
+.newsletterBtn:active {
+  transform: translateY(0);
+}
+
+/* ── Newsletter | Formulario | Botón | Estado deshabilitado ── */
+.newsletterBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+/* ═══════════════════════════════════════════════════
+   NEWSLETTER | Errores y pie
+   ═══════════════════════════════════════════════════ */
+
+/* ── Newsletter | Errores | Contenedor ── */
+.newsletterErrors {
+  max-width: 640px;
+  margin: 0.6rem auto 0;
+}
+
+/* ── Newsletter | Errores | Mensaje individual ── */
+.newsletterError {
+  margin: 0.2rem 0 0;
+  font-family: var(--fn-s);
+  font-size: 0.78rem;
+  font-style: italic;
+  text-align: left;
+  color: #dc2626;
+}
+
+/* ── Newsletter | Formulario | Link dentro del label de consentimiento ── */
+.nlConsentLink {
+  color: #2563eb;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nlConsentLink:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+/* ── Newsletter | Formulario | Nota al pie (sin spam) ── */
+.nlNote {
+  margin: 0;
+  font-family: var(--fn-s);
+  font-size: 0.66rem;
+  font-style: italic;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--faint);
+}
+
+/* ═══════════════════════════════════════════════════
+   NEWSLETTER | Responsive
+   ═══════════════════════════════════════════════════ */
+
+/* ── Newsletter | Responsive | Tablet ≤ 960px ── */
+@media (max-width: 960px) {
+  .newsletter {
+    padding: 4rem 1.5rem;
+  }
+
+  .nlLayout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .newsletterForm {
+    padding: 1.8rem;
+  }
+}
+
+/* ── Newsletter | Responsive | Móvil ≤ 768px ── */
+@media (max-width: 768px) {
+  .newsletterForm {
+    padding: 1.5rem 1.4rem;
+  }
+
+  .nlRow {
+    grid-template-columns: 1fr;
+  }
+
+  .newsletterTextarea {
+    height: auto;
+    min-height: 60px;
+    overflow-y: auto;
+    padding-bottom: 13px;
+  }
+}
+
+/* ── Newsletter | Responsive | Móvil pequeño ≤ 480px ── */
+@media (max-width: 480px) {
+  .newsletterForm {
+    padding: 1.3rem 1.1rem;
+  }
+
+  .nlTitle {
+    font-size: 1.8rem;
+  }
+}

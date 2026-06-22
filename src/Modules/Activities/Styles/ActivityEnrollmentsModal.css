@@ -1,0 +1,489 @@
+/* Styles/ActivityEnrollmentsModal.css */
+.activity-enrollments {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 80vh;
+}
+
+.activity-enrollments__header {
+  padding: 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+.activity-enrollments__stats {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.activity-enrollments__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.activity-enrollments__stat-label {
+  font-size: 0.875rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.activity-enrollments__stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #374151;
+}
+
+.activity-enrollments__stat-value--attended {
+  color: #059669;
+}
+
+.activity-enrollments__stat-value--absent {
+  color: #d97706;
+}
+
+.activity-enrollments__content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+  padding: 1.5rem;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.activity-enrollments__loading,
+.activity-enrollments__error,
+.activity-enrollments__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  gap: 1rem;
+  text-align: center;
+}
+
+.activity-enrollments__loading-spinner {
+  width: 3rem;
+  height: 3rem;
+  border: 3px solid #e5e7eb;
+  border-top: 3px solid #2563eb;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.activity-enrollments__error {
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+  border: 2px solid #fecaca;
+  border-radius: 1rem;
+}
+
+.activity-enrollments__error-icon {
+  font-size: 3rem;
+}
+
+.activity-enrollments__error h3 {
+  color: #dc2626;
+  margin: 0;
+}
+
+.activity-enrollments__empty {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 2px dashed #cbd5e1;
+  border-radius: 1rem;
+}
+
+.activity-enrollments__empty-icon {
+  font-size: 3rem;
+}
+
+.activity-enrollments__empty h3 {
+  color: #475569;
+  margin: 0;
+}
+
+/* Tabla de inscripciones */
+.enrollments-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.enrollments-table th,
+.enrollments-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: middle;
+}
+
+.enrollments-table th {
+  background-color: #f9fafb;
+  font-weight: 600;
+  color: #374151;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.enrollments-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.enrollments-table__volunteer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.enrollments-table__volunteer-name {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.enrollments-table__volunteer-email {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.enrollments-table__contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.enrollments-table__phone {
+  font-size: 0.875rem;
+  color: #374151;
+}
+
+.enrollments-table__second-name {
+  font-size: 0.75rem;
+  color: #6b7280;
+  font-style: italic;
+}
+
+.enrollments-table__date {
+  font-size: 0.875rem;
+  color: #374151;
+  font-weight: 500;
+}
+
+.enrollments-table__attendance-date {
+  font-size: 0.75rem;
+  color: #059669;
+  margin-top: 0.25rem;
+}
+
+.enrollments-table__status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.enrollments-table__actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.enrollments-table__status-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.875rem;
+}
+
+.enrollments-table__status-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.enrollments-table__status-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.enrollments-table__status-btn--attended {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.enrollments-table__status-btn--attended:hover:not(:disabled) {
+  background-color: #a7f3d0;
+}
+
+.enrollments-table__status-btn--attended.enrollments-table__status-btn--active {
+  background-color: #065f46;
+  color: white;
+}
+
+.enrollments-table__status-btn--absent {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.enrollments-table__status-btn--absent:hover:not(:disabled) {
+  background-color: #fde68a;
+}
+
+.enrollments-table__status-btn--absent.enrollments-table__status-btn--active {
+  background-color: #92400e;
+  color: white;
+}
+
+.enrollments-table__status-btn--cancel {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.enrollments-table__status-btn--cancel:hover:not(:disabled) {
+  background-color: #fecaca;
+}
+
+.enrollments-table__status-btn--enrolled {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.enrollments-table__status-btn--enrolled:hover:not(:disabled) {
+  background-color: #bfdbfe;
+}
+
+.activity-enrollments__stat-value--available {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.activity-enrollments__stat-value--enrolled {
+  color: #4f46e5;
+}
+
+.activity-enrollments__stat-value--attended {
+  color: #059669;
+}
+
+.activity-enrollments__stat-value--absent {
+  color: #d97706;
+}
+
+.activity-enrollments__stat-value--cancelled {
+  color: #6b7280;
+}
+
+/* Estilos para filas canceladas */
+.enrollments-table__row--cancelled {
+  opacity: 0.6;
+  background-color: #f9fafb;
+}
+
+.enrollments-table__row--cancelled:hover {
+  background-color: #f3f4f6;
+}
+
+.enrollments-table__status--cancelled {
+  text-decoration: line-through;
+}
+
+/* Mejorar contraste para estado not_attended */
+.enrollments-table__status-btn--absent {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.enrollments-table__status-btn--absent:hover:not(:disabled) {
+  background-color: #fde68a;
+}
+
+.enrollments-table__status-btn--absent.enrollments-table__status-btn--active {
+  background-color: #92400e;
+  color: white;
+}
+
+/* Paginación */
+.enrollments-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.enrollments-pagination__btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  background: white;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.875rem;
+}
+
+.enrollments-pagination__btn:hover:not(:disabled) {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+.enrollments-pagination__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.enrollments-pagination__numbers {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.enrollments-pagination__number {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  background: white;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.875rem;
+}
+
+.enrollments-pagination__number:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+.enrollments-pagination__number--active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: white;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ── Dark mode ── */
+[data-theme="dark"] .activity-enrollments__header {
+  background: linear-gradient(135deg, #2c2c2e 0%, #3a3a3c 100%);
+  border-bottom-color: rgba(255,255,255,0.08);
+}
+[data-theme="dark"] .activity-enrollments__stat-label { color: #8e8e93; }
+[data-theme="dark"] .activity-enrollments__stat-value { color: #d1d1d6; }
+[data-theme="dark"] .activity-enrollments__stat-value--attended { color: #34d399; }
+[data-theme="dark"] .activity-enrollments__stat-value--absent { color: #fbbf24; }
+[data-theme="dark"] .activity-enrollments__stat-value--available { color: #60a5fa; }
+[data-theme="dark"] .activity-enrollments__stat-value--enrolled { color: #a5b4fc; }
+[data-theme="dark"] .activity-enrollments__stat-value--cancelled { color: #8e8e93; }
+[data-theme="dark"] .activity-enrollments__loading-spinner {
+  border-color: rgba(255,255,255,0.1);
+  border-top-color: #60a5fa;
+}
+[data-theme="dark"] .activity-enrollments__error {
+  background: linear-gradient(135deg, rgba(220,38,38,0.1) 0%, rgba(220,38,38,0.15) 100%);
+  border-color: rgba(248,113,113,0.3);
+}
+[data-theme="dark"] .activity-enrollments__error h3 { color: #f87171; }
+[data-theme="dark"] .activity-enrollments__empty {
+  background: linear-gradient(135deg, #2c2c2e 0%, #3a3a3c 100%);
+  border-color: rgba(255,255,255,0.1);
+}
+[data-theme="dark"] .activity-enrollments__empty h3 { color: #d1d1d6; }
+[data-theme="dark"] .enrollments-table { background: #2c2c2e; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.4); }
+[data-theme="dark"] .enrollments-table th,
+[data-theme="dark"] .enrollments-table td { border-bottom-color: rgba(255,255,255,0.07); }
+[data-theme="dark"] .enrollments-table th { background-color: #1c1c1e; color: #d1d1d6; }
+[data-theme="dark"] .enrollments-table tbody tr:hover { background-color: #363638; }
+[data-theme="dark"] .enrollments-table tbody tr { background-color: #2c2c2e; }
+[data-theme="dark"] .enrollments-table__volunteer-name { color: #f5f5f7; }
+[data-theme="dark"] .enrollments-table__volunteer-email { color: #8e8e93; }
+[data-theme="dark"] .enrollments-table__phone { color: #d1d1d6; }
+[data-theme="dark"] .enrollments-table__second-name { color: #8e8e93; }
+[data-theme="dark"] .enrollments-table__date { color: #d1d1d6; }
+[data-theme="dark"] .enrollments-table__attendance-date { color: #34d399; }
+[data-theme="dark"] .enrollments-table__status-btn--attended { background-color: rgba(6,95,70,0.2); color: #34d399; }
+[data-theme="dark"] .enrollments-table__status-btn--attended:hover:not(:disabled) { background-color: rgba(6,95,70,0.35); }
+[data-theme="dark"] .enrollments-table__status-btn--attended.enrollments-table__status-btn--active { background-color: #065f46; color: white; }
+[data-theme="dark"] .enrollments-table__status-btn--absent { background-color: rgba(146,64,14,0.2); color: #fbbf24; }
+[data-theme="dark"] .enrollments-table__status-btn--absent:hover:not(:disabled) { background-color: rgba(146,64,14,0.35); }
+[data-theme="dark"] .enrollments-table__status-btn--absent.enrollments-table__status-btn--active { background-color: #92400e; color: white; }
+[data-theme="dark"] .enrollments-table__status-btn--cancel { background-color: rgba(220,38,38,0.15); color: #f87171; }
+[data-theme="dark"] .enrollments-table__status-btn--cancel:hover:not(:disabled) { background-color: rgba(220,38,38,0.25); }
+[data-theme="dark"] .enrollments-table__status-btn--enrolled { background-color: rgba(30,64,175,0.2); color: #60a5fa; }
+[data-theme="dark"] .enrollments-table__status-btn--enrolled:hover:not(:disabled) { background-color: rgba(30,64,175,0.35); }
+[data-theme="dark"] .enrollments-table__row--cancelled { background-color: rgba(255,255,255,0.03); }
+[data-theme="dark"] .enrollments-table__row--cancelled:hover { background-color: rgba(255,255,255,0.06); }
+[data-theme="dark"] .enrollments-pagination { border-top-color: rgba(255,255,255,0.08); }
+[data-theme="dark"] .enrollments-pagination__btn { background: #2c2c2e; border-color: rgba(255,255,255,0.1); color: #d1d1d6; }
+[data-theme="dark"] .enrollments-pagination__btn:hover:not(:disabled) { background: #3a3a3c; border-color: rgba(255,255,255,0.2); }
+[data-theme="dark"] .enrollments-pagination__number { background: #2c2c2e; border-color: rgba(255,255,255,0.1); color: #d1d1d6; }
+[data-theme="dark"] .enrollments-pagination__number:hover { background: #3a3a3c; border-color: rgba(255,255,255,0.2); }
+[data-theme="dark"] .enrollments-pagination__number--active { background: #2563eb; border-color: #2563eb; color: white; }
+
+@media (max-width: 768px) {
+  .activity-enrollments {
+    max-height: none;
+    height: 100%;
+  }
+
+  .activity-enrollments__stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .activity-enrollments__stat {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .activity-enrollments__stat-value {
+    font-size: 1.1rem;
+  }
+
+  .activity-enrollments__content {
+    padding: 0.75rem;
+  }
+
+  .enrollments-table {
+    font-size: 0.75rem;
+    min-width: 560px;
+  }
+
+  .enrollments-table th,
+  .enrollments-table td {
+    padding: 0.5rem;
+  }
+
+  .enrollments-table__actions {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .enrollments-table__status-btn {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 0.75rem;
+  }
+}

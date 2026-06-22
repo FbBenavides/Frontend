@@ -1,0 +1,509 @@
+/* ═══════════════════════════════════════════════════
+   ENTREPRENEURS | Emprendedores locales
+   Sección crema (--paper). Carrusel de scroll horizontal
+   con cards blancas bordeadas (--stone). Chip de categoría,
+   nombre serif itálico, meta con íconos lucide, descripción
+   muted y fila de botones (WhatsApp / email / Ver Detalles).
+   ═══════════════════════════════════════════════════ */
+
+/* ── Entrepreneurs | Shell — sección contenedora ── */
+.entrepreneursShell {
+  background: var(--paper);
+}
+
+/* ── Entrepreneurs | Subtítulo / texto de estado (cargando, error) ── */
+.entrepreneursSubtitle {
+  display: block;
+  max-width: 700px;
+  margin: 0.5rem auto 0;
+  font-family: var(--fn-s);
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.78;
+  text-align: center;
+  color: var(--mid);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ── Entrepreneurs | Encabezado: título izquierda + "Ver todos" derecha ── */
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Entrepreneurs | Botón "Ver todos" ── */
+.verTodosBtn {
+  flex-shrink: 0;
+  padding: 0.5rem 1.1rem;
+  border: 1.5px solid var(--dk);
+  border-radius: 6px;
+  background: var(--dk);
+  font-family: var(--fn-d);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--paper);
+  cursor: pointer;
+  transition: border-color .18s, color .18s, background .18s;
+  white-space: nowrap;
+}
+
+.verTodosBtn:hover,
+.verTodosBtn:focus-visible,
+.verTodosBtn:active {
+  border-color: var(--g);
+  background: var(--g);
+  color: var(--paper);
+}
+
+/* ── Entrepreneurs | Kicker de sección ── */
+.empKicker {
+  font-family: var(--fn-d);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--g);
+  margin-bottom: 0.5rem;
+}
+
+/* ── Entrepreneurs | Título de sección ── */
+.empTitle {
+  margin: 0 0 0.5rem;
+  font-family: var(--fn-s);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--dk);
+}
+
+.empTitle strong {
+  font-weight: 600;
+  font-style: normal;
+}
+
+.empTitle em {
+  font-style: italic;
+}
+
+/* ── Entrepreneurs | Grid de tarjetas ── */
+.empGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-top: 2.5rem;
+}
+
+/* ═══════════════════════════════════════════════════
+   ENTREPRENEURS | Tarjeta de emprendedor
+   Imagen superior con carrusel automático (3s), cuerpo
+   con chip de categoría, nombre serif, meta con íconos
+   y fila de botones de contacto y detalle al pie.
+   ═══════════════════════════════════════════════════ */
+
+/* ── Entrepreneurs | Tarjeta | Contenedor base ── */
+.entrepreneursCard {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 300px;
+  min-width: 0;
+  max-width: 360px;
+  background: var(--w);
+  border: 1.5px solid var(--stone);
+  border-radius: 12px;
+  scroll-snap-align: start;
+  cursor: pointer;
+  transition: border-color .25s, transform .2s, box-shadow .2s;
+}
+
+/* ── Entrepreneurs | Tarjeta | Estado hover ── */
+.entrepreneursCard:hover {
+  border-color: var(--g);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.08);
+}
+
+/* ── Entrepreneurs | Tarjeta | Área de imagen superior ── */
+.entrepreneursCardTop {
+  position: relative;
+  height: 200px;
+  background: linear-gradient(135deg, var(--gl), var(--stone));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* ── Entrepreneurs | Tarjeta | Imagen del carrusel de fotos ── */
+.entrepreneursCardHero {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── Entrepreneurs | Tarjeta | Cuerpo de contenido ── */
+.entrepreneursCardBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: 1.4rem;
+  overflow: hidden;
+}
+
+/* ── Entrepreneurs | Tarjeta | Nombre del emprendedor ── */
+.empPerson {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  color: var(--dk);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.3rem;
+}
+
+.empPersonIcon {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  fill: var(--dk);
+}
+
+/* ── Entrepreneurs | Tarjeta | Ubicación del emprendedor ── */
+.empLoc {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  color: var(--g);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.7rem;
+}
+
+.empLocIcon {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  fill: var(--g);
+}
+
+/* ── Entrepreneurs | Tarjeta | Fila de botones (ícono + detalle) ── */
+.empRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--stone);
+  flex-shrink: 0;
+}
+
+/* ── Entrepreneurs | Tarjeta | Botón ícono (WhatsApp / correo) ── */
+.empIconBtn {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  background: var(--paper);
+  border: 1.5px solid var(--stone);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--dk);
+  transition: background .15s, border-color .15s, color .15s;
+}
+
+.empIconBtn svg {
+  display: block;
+}
+
+.empIconBtn:hover {
+  background: var(--gl);
+  border-color: var(--g);
+  color: var(--g);
+}
+
+/* WhatsApp con su color de marca */
+.empIconBtnWa {
+  color: #25D366;
+}
+
+.empIconBtnWa:hover {
+  background: #25D366;
+  border-color: #25D366;
+  color: #fff;
+}
+
+/* ── Entrepreneurs | Tarjeta | Botón "Ver detalles" ── */
+.empDetailBtn {
+  margin-left: auto;
+  background: var(--dk);
+  color: var(--paper);
+  padding: 0.5rem 0.95rem;
+  border-radius: 6px;
+  border: none;
+  font-family: var(--fn-d);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .18s;
+}
+
+.empDetailBtn:hover {
+  background: var(--g);
+}
+
+/* ── Entrepreneurs | Tarjeta | Cuerpo | Contenedor de contenido ── */
+.entrepreneursCardContent {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.45rem;
+  overflow: hidden;
+}
+
+/* ── Entrepreneurs | Tarjeta | Chip de categoría (imagen, top-left) ── */
+.entrepreneursChip {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  z-index: 2;
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: rgba(246, 244, 235, 0.92);
+  color: var(--g);
+  padding: 0.28rem 0.65rem;
+  border-radius: 100px;
+  backdrop-filter: blur(6px);
+}
+
+/* ── Entrepreneurs | Tarjeta | Cuerpo | Nombre del emprendimiento ── */
+.entrepreneursCardSubtitle {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+  font-family: var(--fn-s);
+  font-size: 1.1rem;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--dk);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ── Entrepreneurs | Tarjeta | Cuerpo | Fila de meta (ubicación / emprendedor) ── */
+.entrepreneursMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+}
+
+/* ── Entrepreneurs | Tarjeta | Cuerpo | Meta | Ítem individual ── */
+.entrepreneursMetaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--g);
+}
+
+/* ── Entrepreneurs | Tarjeta | Cuerpo | Descripción del emprendimiento ── */
+.entrepreneursDesc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  flex: 1;
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--mid);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ── Entrepreneurs | Banner CTA "¿Tienes un emprendimiento?" ── */
+.empCta {
+  margin-top: 1.5rem;
+  padding: 1.7rem;
+  background: var(--gl);
+  border: 1.5px solid rgba(82, 172, 131, 0.2);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* ── Entrepreneurs | Banner CTA | Título ── */
+.empCtaTitle {
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--dk);
+  letter-spacing: -0.01em;
+}
+
+/* ── Entrepreneurs | Banner CTA | Texto descriptivo ── */
+.empCtaText {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--mid);
+  font-family: var(--fn-s);
+  font-style: italic;
+  line-height: 1.55;
+}
+
+/* ── Entrepreneurs | Banner CTA | Botón "Registrarme" ── */
+.empCtaBtn {
+  appearance: none;
+  flex-shrink: 0;
+  padding: 0.78rem 1.8rem;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--fn-d);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--paper);
+  background: var(--dk);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.empCtaBtn:hover {
+  background: var(--g);
+}
+
+/* ── Entrepreneurs | Anti-overflow — todos los textos editables del card ── */
+.entrepreneursCard *,
+.entrepreneursSubtitle,
+.entrepreneursCardSubtitle,
+.entrepreneursDesc {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+  white-space: normal;
+  max-width: 100%;
+}
+
+/* ── Entrepreneurs | Navegación de carrusel (prev · dots · next) ── */
+.empNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* ── Entrepreneurs | Navegación | Botón flecha ── */
+.empNavBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--bone);
+  border-radius: 50%;
+  background: var(--w);
+  color: var(--dk);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+  flex-shrink: 0;
+}
+
+.empNavBtn:hover:not(:disabled) {
+  background: var(--g);
+  border-color: var(--g);
+  color: var(--paper);
+}
+
+.empNavBtn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* ── Entrepreneurs | Navegación | Contenedor de dots ── */
+.empNavDots {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+/* ── Entrepreneurs | Navegación | Dot individual ── */
+.empNavDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bone);
+  cursor: pointer;
+  padding: 0;
+  transition: background .2s, transform .2s;
+}
+
+/* ── Entrepreneurs | Navegación | Dot activo ── */
+.empNavDotActive {
+  background: var(--g);
+  transform: scale(1.3);
+}
+
+/* ═══════════════════════════════════════════════════
+   ENTREPRENEURS | Responsive
+   ═══════════════════════════════════════════════════ */
+
+/* ── Entrepreneurs | Responsive | Móvil pequeño ≤ 480px ── */
+@media (max-width: 480px) {
+  .entrepreneursCardBody {
+    padding: 1.1rem;
+  }
+
+  .empCta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .empCtaBtn {
+    width: 100%;
+    text-align: center;
+  }
+}

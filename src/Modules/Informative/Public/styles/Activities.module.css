@@ -1,0 +1,261 @@
+/* ═══════════════════════════════════════════════════
+   ACTIVITIES | Actividades realizadas
+   Grid estático (sin carrusel) sobre fondo crema claro.
+   Cada tarjeta navega a la página de detalle de la actividad.
+   Mismo lenguaje visual que Projects pero con background --paper.
+   ═══════════════════════════════════════════════════ */
+
+/* ── Activities | Sección contenedora (fondo crema claro) ── */
+.projectsSection {
+  background: var(--paper);
+}
+
+/* ── Activities | Título de sección ── */
+.sectionTitle {
+  display: block;
+  margin: 0 0 3rem;
+  font-family: var(--fn-s);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--dk);
+}
+
+/* ── Activities | Título | Línea decorativa inferior ── */
+.sectionTitle::after {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 1.5px;
+  margin: 0.75rem auto 0;
+  background: var(--g);
+}
+
+/* ── Activities | Grid estático de tarjetas ── */
+.activitiesSimpleGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.4rem;
+  width: 100%;
+}
+
+/* ═══════════════════════════════════════════════════
+   ACTIVITIES | Tarjeta de actividad
+   Mismo patrón visual que Projects: imagen superior con
+   overlay y zoom en hover, cuerpo con campos etiquetados.
+   ═══════════════════════════════════════════════════ */
+
+/* ── Activities | Tarjeta | Contenedor base ── */
+.activitySimpleCard {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 300px;
+  min-width: 0;
+  max-width: 360px;
+  min-height: 460px;
+  background: var(--w);
+  border: 1.5px solid var(--bone);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color .25s, transform .2s, box-shadow .2s;
+}
+
+/* ── Activities | Tarjeta | Estado hover ── */
+.activitySimpleCard:hover {
+  border-color: var(--g);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.08);
+}
+
+/* ── Activities | Tarjeta | Área de imagen / emoji fallback ── */
+.projectImg {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  font-size: 2rem;
+  background: var(--dk3);
+}
+
+/* ── Activities | Tarjeta | Imagen | Overlay de gradiente inferior ── */
+.projectImg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(61, 57, 53, 0.25), transparent 50%);
+}
+
+/* ── Activities | Tarjeta | Imagen | <img> ── */
+.projectImg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+/* ── Activities | Tarjeta | Imagen | Zoom en hover de card ── */
+.activitySimpleCard:hover .projectImg img {
+  transform: scale(1.06);
+}
+
+/* ── Activities | Tarjeta | Cuerpo de contenido ── */
+.projectContent {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 1.5rem 1.5rem 1.6rem;
+}
+
+/* ── Activities | Tarjeta | Cuerpo | Nombre de la actividad ── */
+.projectTitle {
+  margin: 0;
+  font-family: var(--fn-s);
+  font-size: 1.12rem;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--dk);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ── Activities | Tarjeta | Cuerpo | Bloque de campos ── */
+.projectInfo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.55rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--stone);
+}
+
+/* ── Activities | Tarjeta | Cuerpo | Campo individual ── */
+.projectField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ── Activities | Tarjeta | Cuerpo | Campo | Etiqueta ── */
+.projectField strong {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--g);
+}
+
+/* ── Activities | Tarjeta | Cuerpo | Campo | Valor ── */
+.projectField span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 0.8rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--mid);
+}
+
+/* ── Activities | Tarjeta | Cuerpo | Descripción | Clamp extendido ── */
+.projectDescription {
+  -webkit-line-clamp: 3;
+}
+
+/* ═══════════════════════════════════════════════════
+   ACTIVITIES | Responsive
+   ═══════════════════════════════════════════════════ */
+
+/* ── Activities | Responsive | Móvil ≤ 768px ── */
+@media (max-width: 768px) {
+  .activitiesSimpleGrid {
+    gap: 1rem;
+  }
+
+  .projectImg {
+    height: 180px;
+  }
+}
+
+/* ── Activities | Responsive | Móvil pequeño ≤ 480px ── */
+@media (max-width: 480px) {
+  .projectTitle {
+    font-size: 1rem;
+  }
+}
+
+.activitiesNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+.activitiesNavBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--bone);
+  border-radius: 50%;
+  background: var(--w);
+  color: var(--dk);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+  flex-shrink: 0;
+}
+
+.activitiesNavBtn:hover:not(:disabled) {
+  background: var(--g);
+  border-color: var(--g);
+  color: var(--paper);
+}
+
+.activitiesNavBtn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.activitiesNavDots {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.activitiesNavDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bone);
+  cursor: pointer;
+  padding: 0;
+  transition: background .2s, transform .2s;
+}
+
+.activitiesNavDotActive {
+  background: var(--g);
+  transform: scale(1.3);
+}

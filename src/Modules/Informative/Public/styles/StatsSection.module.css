@@ -1,0 +1,250 @@
+/* ═══════════════════════════════════════════════════
+   STATS SECTION | Estadísticas de impacto
+   Layout de 2 columnas: número héroe a la izquierda
+   y grid 2×2 de métricas a la derecha. Fondo oscuro.
+   ═══════════════════════════════════════════════════ */
+
+/* ── StatsSection | Sección contenedora ── */
+/* El background, overflow y position se aplican via section#stats en public-view.css */
+.statsSection {
+  display: block;
+}
+
+/* ── StatsSection | Número decorativo de fondo ── */
+.statsBgText {
+  position: absolute;
+  right: -0.05em;
+  top: -0.15em;
+  font-family: var(--fn-s);
+  font-size: clamp(10rem, 30vw, 28rem);
+  font-weight: 700;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.025);
+  pointer-events: none;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  user-select: none;
+  animation: statsBgDrift 20s ease-in-out infinite alternate;
+  contain: strict;
+}
+
+@media (min-width: 769px) {
+  .statsBgText {
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statsBgText {
+    animation: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .statsBgText {
+    animation: none;
+    display: none;
+  }
+}
+
+/* ── StatsSection | Grid interior (héroe | métricas) ── */
+.statsInner {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6rem 5.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+/* ═══════════════════════════════════════════════════
+   STATS SECTION | Columna izquierda — stat héroe
+   ═══════════════════════════════════════════════════ */
+
+/* ── StatsSection | Hero | Columna ── */
+.statsHero {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── StatsSection | Hero | Kicker de sección ── */
+.statsKicker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+  font-family: var(--fn-d);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(246, 244, 235, 0.58);
+}
+
+/* ── StatsSection | Hero | Kicker | Línea decorativa verde ── */
+.statsKicker::before {
+  content: '';
+  width: 16px;
+  height: 1.5px;
+  background: var(--g);
+  flex-shrink: 0;
+}
+
+/* ── StatsSection | Hero | Número grande animado ── */
+.statsHeroNum {
+  font-family: var(--fn-s);
+  font-size: clamp(5rem, 12vw, 10rem);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--paper);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+/* ── StatsSection | Hero | Número | Sufijo verde ── */
+.statsHeroNum em {
+  color: var(--g);
+  font-style: normal;
+}
+
+/* ── StatsSection | Hero | Etiqueta del número ── */
+.statsHeroLabel {
+  margin-top: 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(246, 244, 235, 0.62);
+}
+
+/* ── StatsSection | Hero | Descripción ── */
+.statsHeroDesc {
+  max-width: 380px;
+  margin-top: 1.2rem;
+  font-family: var(--fn-s);
+  font-style: italic;
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: rgba(246, 244, 235, 0.65);
+}
+
+/* ── StatsSection | Hero | Área del enlace CTA ── */
+.statsHeroAction {
+  margin-top: 2rem;
+}
+
+/* ── StatsSection | Hero | Enlace "Ver propuesta de valor" ── */
+.statsHeroLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.78rem 1.8rem;
+  border: 1.5px solid var(--stone);
+  border-radius: 5px;
+  font-family: var(--fn-d);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--dk);
+  background: var(--stone);
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.statsHeroLink:hover {
+  background: var(--g);
+  border-color: var(--g);
+  color: var(--paper);
+}
+
+/* ═══════════════════════════════════════════════════
+   STATS SECTION | Columna derecha — grid 2×2
+   ═══════════════════════════════════════════════════ */
+
+/* ── StatsSection | Grid de métricas ── */
+.statsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* ── StatsSection | Celda de métrica ── */
+.sg {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 160px;
+  padding: 1.7rem 1.5rem;
+  background: var(--dk2);
+  text-align: left;
+  transition: background 0.2s;
+}
+
+/* ── StatsSection | Celda | Estado hover ── */
+.sg:hover {
+  background: var(--dk3);
+}
+
+/* ── StatsSection | Celda | Número animado ── */
+.sgNum {
+  font-family: var(--fn-s);
+  font-size: 2.4rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--paper);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* ── StatsSection | Celda | Número | Sufijo ── */
+.sgNum em {
+  color: var(--g);
+  font-style: normal;
+  font-family: var(--fn-d);
+  font-size: 1.4rem;
+  font-weight: 400;
+  margin-left: 0.2rem;
+  letter-spacing: 0.04em;
+}
+
+/* ── StatsSection | Celda | Etiqueta ── */
+.sgLabel {
+  margin-top: 0.5rem;
+  font-family: var(--fn-d);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(246, 244, 235, 0.75);
+}
+
+/* ── StatsSection | Celda | Descripción ── */
+.sgDesc {
+  margin-top: 0.35rem;
+  font-family: var(--fn-s);
+  font-style: italic;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  color: rgba(246, 244, 235, 0.6);
+}
+
+/* ═══════════════════════════════════════════════════
+   STATS SECTION | Responsive
+   ═══════════════════════════════════════════════════ */
+
+/* ── Responsive | Tablet ≤ 960px ── */
+@media (max-width: 960px) {
+  .statsInner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}

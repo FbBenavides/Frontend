@@ -1,0 +1,352 @@
+/* ═══════════════════════════════════════════════════
+   BECOME ENTREPRENEUR CTA | Sección de emprendedores
+   Fondo piedra (--stone) para contrastar con la sección
+   Entrepreneurs que usa --paper. Mismo patrón que
+   BecomeVolunteerCTA: beneficios en grid bordeado (4 col),
+   pasos numerados (3 col) con línea horizontal y botón oscuro.
+   ═══════════════════════════════════════════════════ */
+
+/* ── BecomeEntrepreneurCTA | Sección contenedora (fondo piedra) ── */
+.ctaSection {
+  position: relative;
+  overflow: hidden;
+  background: var(--stone);
+}
+
+/* ── BecomeEntrepreneurCTA | Contenedor de ancho máximo ── */
+.ctaContainer {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 5rem 5.5rem;
+}
+
+/* ── BecomeEntrepreneurCTA | Wrapper interior del contenido ── */
+.ctaContent {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+/* ── BecomeEntrepreneurCTA | Bloque de encabezado centrado ── */
+.ctaHeader {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* ── BecomeEntrepreneurCTA | Encabezado | Título principal ── */
+.ctaTitle {
+  display: block;
+  margin: 0 0 0.9rem;
+  font-family: var(--fn-s);
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--dk);
+}
+
+/* ── BecomeEntrepreneurCTA | Encabezado | Subtítulo descriptivo ── */
+.ctaSubtitle {
+  display: block;
+  margin: 0;
+  font-family: var(--fn-s);
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.78;
+  color: var(--mid);
+}
+
+/* ═══════════════════════════════════════════════════
+   BECOME ENTREPRENEUR CTA | Grid de beneficios
+   Cuatro columnas divididas por borde derecho
+   ═══════════════════════════════════════════════════ */
+
+/* ── BecomeEntrepreneurCTA | Beneficios | Grid contenedor bordeado ── */
+.benefitsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  overflow: hidden;
+  border: 1.5px solid var(--bone);
+  border-radius: 10px;
+}
+
+/* ── BecomeEntrepreneurCTA | Beneficios | Celda individual ── */
+.benefitCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.5rem 1.3rem;
+  border-right: 1px solid var(--bone);
+  background: transparent;
+  transition: background .2s;
+}
+
+/* ── BecomeEntrepreneurCTA | Beneficios | Última celda sin borde derecho ── */
+.benefitCard:last-child {
+  border-right: none;
+}
+
+/* ── BecomeEntrepreneurCTA | Beneficios | Celda | Estado hover ── */
+.benefitCard:hover {
+  background: var(--gl);
+}
+
+/* ── BecomeEntrepreneurCTA | Beneficios | Celda | Ícono (lucide SVG) ── */
+.benefitIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 0.25rem;
+  color: var(--g);
+}
+
+/* ── BecomeEntrepreneurCTA | Beneficios | Celda | Título del beneficio ── */
+.benefitTitle {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--dk);
+}
+
+/* ── BecomeEntrepreneurCTA | Beneficios | Celda | Descripción ── */
+.benefitDesc {
+  margin: 0;
+  font-family: var(--fn-s);
+  font-size: 0.72rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--mid);
+}
+
+/* ═══════════════════════════════════════════════════
+   BECOME ENTREPRENEUR CTA | Pasos de participación
+   Tres columnas con círculos numerados conectados
+   por línea horizontal de acento
+   ═══════════════════════════════════════════════════ */
+
+/* ── BecomeEntrepreneurCTA | Pasos | Sección contenedora ── */
+.stepsSection {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── BecomeEntrepreneurCTA | Pasos | Etiqueta "¿Cómo participar?" ── */
+.stepsTitle {
+  display: block;
+  margin: 0 0 2rem;
+  font-family: var(--fn-d);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--mid);
+}
+
+/* ── BecomeEntrepreneurCTA | Pasos | Grid de tres columnas + línea ── */
+.stepsList {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* ── BecomeEntrepreneurCTA | Pasos | Línea horizontal que conecta círculos ── */
+.stepsList::before {
+  content: '';
+  position: absolute;
+  top: 27px;
+  left: calc(100% / 6);
+  right: calc(100% / 6);
+  z-index: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--g), var(--bone), var(--g));
+}
+
+/* ── BecomeEntrepreneurCTA | Pasos | Columna individual de paso ── */
+.stepItem {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+/* ── BecomeEntrepreneurCTA | Pasos | Paso | Círculo numerado ── */
+.stepNumber {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 1.2rem;
+  border: 1.5px solid var(--g);
+  border-radius: 50%;
+  font-family: var(--fn-s);
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1;
+  color: var(--g);
+  background: var(--stone);
+  transition: background .2s, color .2s;
+}
+
+/* ── BecomeEntrepreneurCTA | Pasos | Paso | Círculo | Estado hover ── */
+.stepItem:hover .stepNumber {
+  background: var(--g);
+  color: var(--paper);
+}
+
+/* ── BecomeEntrepreneurCTA | Pasos | Paso | Texto descriptivo ── */
+.stepText {
+  margin: 0;
+  font-family: var(--fn-s);
+  font-size: 0.78rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--mid);
+}
+
+/* ═══════════════════════════════════════════════════
+   BECOME ENTREPRENEUR CTA | Botón de acción principal
+   ═══════════════════════════════════════════════════ */
+
+/* ── BecomeEntrepreneurCTA | Botón "Registrarme como Emprendedor" ── */
+.ctaButton {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  align-self: center;
+  min-width: 260px;
+  padding: 0.85rem 2rem;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--fn-d);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--paper);
+  background: var(--dk);
+  cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+
+/* ── BecomeEntrepreneurCTA | Botón | Estado hover ── */
+.ctaButton:hover {
+  background: var(--g);
+  transform: translateY(-1px);
+}
+
+/* ── BecomeEntrepreneurCTA | Botón | Estado activo ── */
+.ctaButton:active {
+  transform: translateY(0);
+}
+
+/* ── BecomeEntrepreneurCTA | Botón | Texto sin wrap ── */
+.ctaButton span {
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════════════════
+   BECOME ENTREPRENEUR CTA | Responsive
+   ═══════════════════════════════════════════════════ */
+
+/* ── BecomeEntrepreneurCTA | Responsive | Tablet ≤ 960px ── */
+@media (max-width: 960px) {
+  .ctaContainer {
+    padding: 4rem 1.5rem;
+  }
+
+  .benefitsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .benefitCard:nth-child(2) {
+    border-right: none;
+  }
+
+  .benefitCard:nth-child(1),
+  .benefitCard:nth-child(2) {
+    border-bottom: 1px solid var(--bone);
+  }
+}
+
+/* ── BecomeEntrepreneurCTA | Responsive | Móvil ≤ 768px ── */
+@media (max-width: 768px) {
+  .ctaContainer {
+    padding: 3rem 1.2rem;
+  }
+
+  .ctaContent {
+    gap: 2rem;
+  }
+
+  .benefitsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .benefitCard {
+    border-right: none;
+    border-bottom: 1px solid var(--bone);
+  }
+
+  .benefitCard:last-child {
+    border-bottom: none;
+  }
+
+  .stepsList {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+  }
+
+  .stepsList::before {
+    display: none;
+  }
+
+  .stepItem {
+    flex-direction: row;
+    text-align: left;
+    gap: 1rem;
+    padding: 0 0 1.25rem;
+  }
+
+  .stepNumber {
+    flex-shrink: 0;
+    margin-bottom: 0;
+    background: var(--stone);
+  }
+
+  .ctaButton {
+    align-self: stretch;
+    min-width: unset;
+    width: 100%;
+  }
+}
+
+/* ── BecomeEntrepreneurCTA | Responsive | Móvil pequeño ≤ 480px ── */
+@media (max-width: 480px) {
+  .ctaTitle {
+    font-size: 1.9rem;
+  }
+
+  .benefitCard {
+    padding: 1.2rem 1rem;
+  }
+}

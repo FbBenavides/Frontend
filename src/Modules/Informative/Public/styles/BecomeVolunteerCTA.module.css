@@ -1,0 +1,376 @@
+/* ═══════════════════════════════════════════════════
+   BECOME VOLUNTEER CTA | Sección de voluntariado
+   Fondo crema claro (--paper). Grid 2 col: izquierda
+   (kicker+título+lead+botón), derecha (beneficios 4 col).
+   Pasos conectados por línea horizontal debajo.
+   ═══════════════════════════════════════════════════ */
+
+/* ── BecomeVolunteerCTA | Sección contenedora (fondo crema) ── */
+.ctaSection {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+/* ── BecomeVolunteerCTA | Contenedor de ancho máximo ── */
+.ctaContainer {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 5rem 5.5rem;
+}
+
+/* ── BecomeVolunteerCTA | Grid 2 columnas: intro izquierda, beneficios derecha ── */
+.volIntro {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 5rem;
+  margin-bottom: 4rem;
+  align-items: start;
+}
+
+/* ── BecomeVolunteerCTA | Kicker de sección ── */
+.ctaKicker {
+  font-family: var(--fn-d);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--g);
+  margin-bottom: 0.5rem;
+}
+
+/* ── BecomeVolunteerCTA | Título principal columna izquierda ── */
+.ctaTitle {
+  display: block;
+  margin: 0 0 1rem;
+  font-family: var(--fn-s);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--dk);
+}
+
+.ctaTitle strong {
+  font-weight: 600;
+  font-style: normal;
+}
+
+.ctaTitle em {
+  font-style: italic;
+}
+
+/* ── BecomeVolunteerCTA | Texto introductorio ── */
+.ctaLead {
+  margin: 0 0 2rem;
+  font-family: var(--fn-s);
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.75;
+  color: var(--mid);
+}
+
+/* ── BecomeVolunteerCTA | Columna derecha (envuelve el grid de beneficios) ── */
+.benefitsCol {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ═══════════════════════════════════════════════════
+   BECOME VOLUNTEER CTA | Grid de beneficios
+   Cuatro columnas divididas por borde derecho —
+   mismo patrón que las dimensiones en ValueProposition
+   ═══════════════════════════════════════════════════ */
+
+/* ── BecomeVolunteerCTA | Beneficios | Grid contenedor bordeado ── */
+.benefitsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  overflow: hidden;
+  border: 1.5px solid var(--stone);
+  border-radius: 10px;
+  margin-top: 3rem;
+}
+
+/* ── BecomeVolunteerCTA | Beneficios | Celda individual ── */
+.benefitCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.5rem 1.3rem;
+  border-right: 1px solid var(--stone);
+  background: transparent;
+  transition: background .2s;
+}
+
+/* ── BecomeVolunteerCTA | Beneficios | Última celda sin borde derecho ── */
+.benefitCard:last-child {
+  border-right: none;
+}
+
+/* ── BecomeVolunteerCTA | Beneficios | Celda | Estado hover ── */
+.benefitCard:hover {
+  background: var(--gl);
+}
+
+/* ── BecomeVolunteerCTA | Beneficios | Celda | Ícono (emoji) ── */
+.benefitIcon {
+  line-height: 1;
+  margin-bottom: 0.55rem;
+  color: var(--g);
+}
+
+.benefitIcon svg {
+  display: block;
+}
+
+/* ── BecomeVolunteerCTA | Beneficios | Celda | Título del beneficio ── */
+.benefitTitle {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--dk);
+}
+
+/* ── BecomeVolunteerCTA | Beneficios | Celda | Descripción ── */
+.benefitDesc {
+  margin: 0;
+  font-family: var(--fn-s);
+  font-size: 0.72rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--mid);
+}
+
+/* ═══════════════════════════════════════════════════
+   BECOME VOLUNTEER CTA | Pasos de participación
+   Tres columnas centradas con círculos numerados
+   conectados por una línea horizontal de acento
+   ═══════════════════════════════════════════════════ */
+
+/* ── BecomeVolunteerCTA | Pasos | Wrapper con separación superior ── */
+.stepsWrapper {
+  margin-top: 3.5rem;
+}
+
+/* ── BecomeVolunteerCTA | Pasos | Etiqueta "¿Cómo participar?" ── */
+.stepsTitle {
+  display: block;
+  margin: 0 0 2rem;
+  font-family: var(--fn-d);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--mid);
+}
+
+/* ── BecomeVolunteerCTA | Pasos | Grid de tres columnas + línea ── */
+.stepsList {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* ── BecomeVolunteerCTA | Pasos | Línea horizontal que conecta los círculos ── */
+.stepsList::before {
+  content: '';
+  position: absolute;
+  top: 27px;
+  left: calc(100% / 6);
+  right: calc(100% / 6);
+  z-index: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--g), var(--stone), var(--g));
+}
+
+/* ── BecomeVolunteerCTA | Pasos | Columna individual de paso ── */
+.stepItem {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+/* ── BecomeVolunteerCTA | Pasos | Paso | Círculo numerado ── */
+.stepNumber {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 1.2rem;
+  border: 1.5px solid var(--g);
+  border-radius: 50%;
+  font-family: var(--fn-s);
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1;
+  color: var(--g);
+  background: var(--paper);
+  transition: background .2s, color .2s;
+}
+
+/* ── BecomeVolunteerCTA | Pasos | Paso | Círculo | Estado hover ── */
+.stepItem:hover .stepNumber {
+  background: var(--g);
+  color: var(--paper);
+}
+
+/* ── BecomeVolunteerCTA | Pasos | Paso | Título del paso ── */
+.stepTitle {
+  margin: 0 0 0.35rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--dk);
+}
+
+/* ── BecomeVolunteerCTA | Pasos | Paso | Texto descriptivo ── */
+.stepText {
+  margin: 0;
+  font-family: var(--fn-s);
+  font-size: 0.78rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--mid);
+}
+
+/* ═══════════════════════════════════════════════════
+   BECOME VOLUNTEER CTA | Botón de acción principal
+   ═══════════════════════════════════════════════════ */
+
+/* ── BecomeVolunteerCTA | Botón "Registrarme como voluntario" ── */
+.ctaButton {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--fn-d);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--paper);
+  background: var(--dk);
+  cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+
+/* ── BecomeVolunteerCTA | Botón | Estado hover ── */
+.ctaButton:hover {
+  background: var(--g);
+  transform: translateY(-1px);
+}
+
+/* ── BecomeVolunteerCTA | Botón | Estado activo ── */
+.ctaButton:active {
+  transform: translateY(0);
+}
+
+/* ── BecomeVolunteerCTA | Botón | Texto sin wrap ── */
+.ctaButton span {
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════════════════
+   BECOME VOLUNTEER CTA | Responsive
+   ═══════════════════════════════════════════════════ */
+
+/* ── BecomeVolunteerCTA | Responsive | Tablet ≤ 960px ── */
+@media (max-width: 960px) {
+  .ctaContainer {
+    padding: 4rem 1.5rem;
+  }
+
+  .volIntro {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .benefitsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .benefitCard:nth-child(2) {
+    border-right: none;
+  }
+
+  .benefitCard:nth-child(1),
+  .benefitCard:nth-child(2) {
+    border-bottom: 1px solid var(--stone);
+  }
+}
+
+/* ── BecomeVolunteerCTA | Responsive | Móvil ≤ 768px ── */
+@media (max-width: 768px) {
+  .ctaContainer {
+    padding: 3rem 1.2rem;
+  }
+
+  .benefitsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .benefitCard {
+    border-right: none;
+    border-bottom: 1px solid var(--stone);
+  }
+
+  .benefitCard:last-child {
+    border-bottom: none;
+  }
+
+  .stepsList {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+  }
+
+  .stepsList::before {
+    display: none;
+  }
+
+  .stepItem {
+    flex-direction: row;
+    text-align: left;
+    gap: 1rem;
+    padding: 0 0 1.25rem;
+  }
+
+  .stepNumber {
+    flex-shrink: 0;
+    margin-bottom: 0;
+  }
+
+  .ctaButton {
+    width: 100%;
+  }
+}
+
+/* ── BecomeVolunteerCTA | Responsive | Móvil pequeño ≤ 480px ── */
+@media (max-width: 480px) {
+  .ctaTitle {
+    font-size: 1.9rem;
+  }
+
+  .benefitCard {
+    padding: 1.2rem 1rem;
+  }
+}

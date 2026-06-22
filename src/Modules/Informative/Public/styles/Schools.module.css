@@ -1,0 +1,332 @@
+/* ═══════════════════════════════════════════════════
+   SCHOOLS | Escuelas participantes
+   Sección crema con "burbuja" oscura interior (--dk).
+   Carrusel paginado de 3 tarjetas por vista con fade
+   animado, flechas laterales y dots indicadores.
+   ═══════════════════════════════════════════════════ */
+
+/* ── Schools | Sección contenedora (fondo crema) ── */
+.schoolsSection {
+  position: relative;
+  background: var(--paper);
+  padding: 5rem 2rem;
+}
+
+/* ── Schools | Burbuja | Contenedor oscuro redondeado ── */
+.bubble {
+  position: relative;
+  overflow: hidden;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 3.5rem;
+  background: var(--dk);
+  border-radius: 20px;
+}
+
+/* ── Schools | Burbuja | Contenedor de contenido (z-index sobre el bg) ── */
+.container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Schools | Burbuja | Encabezado centrado ── */
+.header {
+  max-width: 700px;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+/* ── Schools | Burbuja | Encabezado | Título ── */
+.title {
+  display: block;
+  margin: 0 0 0.9rem;
+  font-family: var(--fn-s);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--paper);
+}
+
+/* ── Schools | Burbuja | Encabezado | Línea decorativa inferior ── */
+.title::after {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 1.5px;
+  margin: 0.75rem auto 0;
+  background: var(--g);
+}
+
+/* ── Schools | Burbuja | Encabezado | Subtítulo ── */
+.subtitle {
+  display: block;
+  margin: 0;
+  font-family: var(--fn-s);
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.78;
+  color: rgba(246, 244, 235, 0.65);
+}
+
+/* ═══════════════════════════════════════════════════
+   SCHOOLS | Carrusel
+   Flex row con flechas laterales y grid de tarjetas
+   central. Animación fade-in / fade-out entre páginas.
+   ═══════════════════════════════════════════════════ */
+
+/* ── Schools | Carrusel | Contenedor flex (flechas + grid) ── */
+.carouselWrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* ── Schools | Carrusel | Grid de tarjetas ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Schools | Carrusel | Grid | Animación entrada ── */
+.fadeIn {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* ── Schools | Carrusel | Grid | Animación salida ── */
+.fadeOut {
+  animation: fadeOut 0.3s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateY(0);    }
+  to   { opacity: 0; transform: translateY(-8px); }
+}
+
+/* ── Schools | Carrusel | Flecha de navegación ── */
+.arrow {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1.5px solid rgba(246, 244, 235, 0.18);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+
+/* ── Schools | Carrusel | Flecha | Estado hover ── */
+.arrow:hover {
+  background: var(--g);
+  border-color: var(--g);
+}
+
+/* ── Schools | Carrusel | Dots | Contenedor ── */
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.75rem;
+}
+
+/* ── Schools | Carrusel | Dots | Dot individual ── */
+.dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 100px;
+  background: rgba(246, 244, 235, 0.2);
+  cursor: pointer;
+  transition: background .25s, width .25s;
+}
+
+/* ── Schools | Carrusel | Dots | Dot activo ── */
+.dotActive {
+  width: 28px;
+  background: var(--g);
+}
+
+/* ═══════════════════════════════════════════════════
+   SCHOOLS | Tarjeta de escuela / actividad
+   Vidrio sutil sobre fondo oscuro. Título serif itálico,
+   badge de tipo, ubicación y caja de métrica de impacto.
+   ═══════════════════════════════════════════════════ */
+
+/* ── Schools | Tarjeta | Contenedor base ── */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.75rem 1.5rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  transition: background .2s, border-color .2s, transform .15s;
+}
+
+/* ── Schools | Tarjeta | Estado hover ── */
+.card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(82, 172, 131, 0.4);
+  transform: translateY(-3px);
+}
+
+/* ── Schools | Tarjeta | Título de la actividad ── */
+.cardTitle {
+  margin: 0;
+  font-family: var(--fn-s);
+  font-size: 1.05rem;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ── Schools | Tarjeta | Descripción de la actividad ── */
+.cardDesc {
+  display: block;
+  flex: 1;
+  margin: 0;
+  font-family: var(--fn-s);
+  font-size: 0.78rem;
+  font-style: italic;
+  line-height: 1.65;
+  color: rgba(246, 244, 235, 0.72);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ── Schools | Tarjeta | Badge de tipo de actividad ── */
+.typeBadge {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid rgba(82, 172, 131, 0.3);
+  border-radius: 100px;
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--g);
+  background: rgba(82, 172, 131, 0.12);
+}
+
+/* ── Schools | Tarjeta | Fila de ubicación ── */
+.location {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: rgba(246, 244, 235, 0.62);
+}
+
+/* ── Schools | Tarjeta | Ubicación | Texto ── */
+.location span {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+/* ── Schools | Tarjeta | Caja de métrica de impacto ── */
+.metricBox {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+  padding: 0.85rem 1rem;
+  background: rgba(82, 172, 131, 0.1);
+  border: 1px solid rgba(82, 172, 131, 0.22);
+  border-radius: 8px;
+  color: var(--g);
+}
+
+/* ── Schools | Tarjeta | Métrica | Columna de valor + etiqueta ── */
+.metricContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+}
+
+/* ── Schools | Tarjeta | Métrica | Valor numérico ── */
+.metricValue {
+  display: block;
+  font-family: var(--fn-s);
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--paper);
+}
+
+/* ── Schools | Tarjeta | Métrica | Etiqueta descriptiva ── */
+.metricLabel {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(82, 172, 131, 0.8);
+}
+
+/* ═══════════════════════════════════════════════════
+   SCHOOLS | Responsive
+   ═══════════════════════════════════════════════════ */
+
+/* ── Schools | Responsive | Tablet ≤ 960px ── */
+@media (max-width: 960px) {
+  .bubble {
+    padding: 2.5rem 2rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ── Schools | Responsive | Móvil ≤ 768px ── */
+@media (max-width: 768px) {
+  .schoolsSection {
+    padding: 3rem 1rem;
+  }
+
+  .bubble {
+    padding: 2rem 1.5rem;
+    border-radius: 14px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Schools | Responsive | Móvil pequeño ≤ 480px ── */
+@media (max-width: 480px) {
+  .bubble {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .card {
+    padding: 1.4rem 1.1rem;
+  }
+}

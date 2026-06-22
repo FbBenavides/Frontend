@@ -1,0 +1,39 @@
+.edit-fair-button {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #1d4ed8;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.edit-fair-button:hover {
+  background-color: #dbeafe;
+  border-color: #93c5fd;
+  transform: translateY(-1px);
+}
+
+.edit-fair-button__icon {
+  height: 1rem;
+  width: 1rem;
+}
+
+[data-theme="dark"] .edit-fair-button {
+  background-color: rgba(37, 99, 235, 0.15);
+  border-color: rgba(37, 99, 235, 0.3);
+  color: #93c5fd;
+}
+[data-theme="dark"] .edit-fair-button:hover {
+  background-color: rgba(37, 99, 235, 0.28);
+  border-color: rgba(147, 197, 253, 0.5);
+  color: #bfdbfe;
+  transform: none;
+}

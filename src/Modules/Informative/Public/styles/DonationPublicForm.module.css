@@ -1,0 +1,434 @@
+/* ═══════════════════════════════════════════════════
+   DONATION PUBLIC FORM | Formulario de intención de donación
+   Renderizado dentro de GenericModal (fondo blanco).
+   Acento verde (--g) en lugar de azul. Inputs crema
+   con borde --stone y foco verde. Botones oscuro/fantasma.
+   Nombres BEM con guiones: acceso vía styles['clase'].
+   ═══════════════════════════════════════════════════ */
+
+/* ── DonationForm | Raíz del formulario ── */
+.donation-form {
+  width: 100%;
+  color: var(--dk);
+  background: transparent;
+}
+
+/* ── DonationForm | Formulario ── */
+.donation-form__form {
+  display: flex;
+  flex-direction: column;
+}
+
+.donation-form__step-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  border: 1px solid #e2e8f0;
+}
+
+.donation-form__step-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 12px;
+  color: #fff;
+  background: var(--g);
+  box-shadow: 0 4px 12px rgba(82, 172, 131, 0.3);
+}
+
+.donation-form__step-title {
+  margin: 0 0 0.25rem;
+  font-family: var(--fn-d);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--dk);
+}
+
+.donation-form__step-description {
+  margin: 0;
+  font-family: var(--fn-d);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--mid);
+}
+
+/* ── DonationForm | Leyenda campo obligatorio (dentro del encabezado) ── */
+.donation-form__required-legend {
+  margin: 0 0 0 auto;
+  align-self: flex-start;
+  font-family: var(--fn-d);
+  font-size: 0.78rem;
+  color: var(--mid);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════════════════
+   DONATION PUBLIC FORM | Secciones del formulario
+   ═══════════════════════════════════════════════════ */
+
+/* ── DonationForm | Sección | Contenedor ── */
+.donation-form__section {
+  margin-bottom: 1.5rem;
+}
+
+/* ── DonationForm | Sección | Título (kicker uppercase) ── */
+.donation-form__section-title {
+  margin: 0 0 0.875rem;
+  padding-bottom: 0.5rem;
+  font-family: var(--fn-d);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mid);
+  border-bottom: 1px solid var(--stone);
+}
+
+/* ═══════════════════════════════════════════════════
+   DONATION PUBLIC FORM | Toggle tipo de donador
+   ═══════════════════════════════════════════════════ */
+
+/* ── DonationForm | Toggle | Fila de botones ── */
+.donation-form__type-buttons {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* ── DonationForm | Toggle | Botón base ── */
+.donation-form__type-btn {
+  flex: 1;
+  padding: 0.65rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  font-family: var(--fn-d);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--mid);
+  background: #fff;
+  cursor: pointer;
+  transition: border-color .2s, background .2s, color .2s;
+}
+
+/* ── DonationForm | Toggle | Botón | Hover (no activo) ── */
+.donation-form__type-btn:hover:not(.donation-form__type-btn--active) {
+  border-color: rgba(82, 172, 131, 0.4);
+  background: var(--gl);
+  color: var(--g);
+}
+
+/* ── DonationForm | Toggle | Botón | Estado activo ── */
+.donation-form__type-btn--active {
+  border-color: var(--g);
+  background: var(--gl);
+  color: var(--g);
+}
+
+/* ═══════════════════════════════════════════════════
+   DONATION PUBLIC FORM | Grid de campos
+   ═══════════════════════════════════════════════════ */
+
+/* ── DonationForm | Grid | Contenedor dos columnas ── */
+.donation-form__fields {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 1.25rem;
+}
+
+/* ── DonationForm | Grid | Campo de ancho completo ── */
+.donation-form__field-full {
+  grid-column: 1 / -1;
+}
+
+/* ── DonationForm | Campo | Etiqueta ── */
+.donation-form__label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--fn-d);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+/* ── DonationForm | Campo | Asterisco requerido ── */
+.donation-form__required {
+  margin-left: 0.15rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #ef4444;
+}
+
+/* ── DonationForm | Campo | Indicador opcional ── */
+.donation-form__optional {
+  margin-left: 4px;
+  font-family: var(--fn-d);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--faint);
+}
+
+/* ═══════════════════════════════════════════════════
+   DONATION PUBLIC FORM | Inputs, selects y textarea
+   ═══════════════════════════════════════════════════ */
+
+/* ── DonationForm | Input / Select / Textarea | Base ── */
+.donation-form__input,
+.donation-form__select,
+.donation-form__textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  font-family: var(--fn-d);
+  font-size: 0.875rem;
+  color: var(--dk);
+  background: #fff;
+  outline: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.donation-form__input:hover,
+.donation-form__select:hover,
+.donation-form__textarea:hover {
+  border-color: #e5e7eb;
+}
+
+/* ── DonationForm | Input / Select / Textarea | Estado focus ── */
+.donation-form__input:focus,
+.donation-form__select:focus,
+.donation-form__textarea:focus {
+  border-color: #52AC83;
+  box-shadow: 0 0 0 3px rgba(82, 172, 131, 0.1);
+  transform: translateY(-1px);
+}
+
+/* ── DonationForm | Textarea | Altura y no-resize ── */
+.donation-form__textarea {
+  resize: none;
+  min-height: 100px;
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════════════════
+   DONATION PUBLIC FORM | Info y contadores de campo
+   ═══════════════════════════════════════════════════ */
+
+/* ── DonationForm | Info | Fila debajo del campo ── */
+.donation-form__field-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.25rem;
+}
+
+/* ── DonationForm | Info | Pista de longitud mínima ── */
+.donation-form__min-length {
+  flex-shrink: 0;
+  font-family: var(--fn-d);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--faint);
+}
+
+/* ── DonationForm | Info | Contador de caracteres ── */
+.donation-form__char-count {
+  flex-shrink: 0;
+  font-family: var(--fn-d);
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-align: right;
+  color: var(--faint);
+  transition: color .2s;
+}
+
+/* ── DonationForm | Info | Contador | Estado advertencia ── */
+.donation-form__char-count--warning {
+  color: #d97706;
+  font-weight: 600;
+}
+
+/* ── DonationForm | Info | Contador | Estado error ── */
+.donation-form__char-count--error {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+/* ── DonationForm | Error | Texto inline ── */
+.donation-form__error-text {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--fn-d);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #ef4444;
+}
+
+/* ═══════════════════════════════════════════════════
+   DONATION PUBLIC FORM | Bloque de éxito
+   ═══════════════════════════════════════════════════ */
+
+/* ── DonationForm | Éxito | Contenedor ── */
+.donation-form__success-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  margin-top: 1rem;
+  padding: 1.2rem 1.4rem;
+  background: rgba(82, 172, 131, 0.07);
+  border: 1.5px solid rgba(82, 172, 131, 0.28);
+  border-radius: 10px;
+}
+
+/* ── DonationForm | Éxito | Ícono ── */
+.donation-form__success-icon {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 2px;
+  color: var(--g);
+}
+
+/* ── DonationForm | Éxito | Título ── */
+.donation-form__success-title {
+  margin: 0 0 0.35rem;
+  font-family: var(--fn-d);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--dk);
+}
+
+/* ── DonationForm | Éxito | Cuerpo ── */
+.donation-form__success-text {
+  margin: 0 0 1rem;
+  font-family: var(--fn-s);
+  font-size: 0.82rem;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--mid);
+}
+
+/* ── DonationForm | Éxito | Botón "Entendido" ── */
+.donation-form__success-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.3rem;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--fn-d);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--paper);
+  background: var(--dk);
+  cursor: pointer;
+  transition: background .2s;
+}
+
+/* ── DonationForm | Éxito | Botón | Estado hover ── */
+.donation-form__success-btn:hover {
+  background: var(--g);
+}
+
+/* ═══════════════════════════════════════════════════
+   DONATION PUBLIC FORM | Acciones (Cancelar / Enviar)
+   ═══════════════════════════════════════════════════ */
+
+/* ── DonationForm | Acciones | Fila ── */
+.donation-form__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--stone);
+}
+
+/* ── DonationForm | Acciones | Botón base ── */
+.donation-form__btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 2rem;
+  border-radius: 0.5rem;
+  font-family: var(--fn-d);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+/* ── DonationForm | Acciones | Botón Cancelar ── */
+.donation-form__btn--cancel {
+  background: #fff;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+}
+
+/* ── DonationForm | Acciones | Botón Cancelar | Estado hover ── */
+.donation-form__btn--cancel:hover:not(:disabled) {
+  background: #f9fafb;
+  border-color: #9ca3af;
+  color: #374151;
+}
+
+/* ── DonationForm | Acciones | Botón Enviar ── */
+.donation-form__btn--submit {
+  color: #fff;
+  background: #52AC83;
+  border: none;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* ── DonationForm | Acciones | Botón Enviar | Estado hover ── */
+.donation-form__btn--submit:hover:not(:disabled) {
+  background: #449871;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.15);
+}
+
+/* ── DonationForm | Acciones | Botón Enviar | Estado deshabilitado ── */
+.donation-form__btn--submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ═══════════════════════════════════════════════════
+   DONATION PUBLIC FORM | Responsive
+   ═══════════════════════════════════════════════════ */
+
+/* ── DonationForm | Responsive | Móvil ≤ 768px ── */
+@media (max-width: 768px) {
+  .donation-form__fields {
+    grid-template-columns: 1fr;
+  }
+
+  .donation-form__type-buttons {
+    flex-direction: column;
+  }
+
+  .donation-form__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .donation-form__btn {
+    width: 100%;
+  }
+}

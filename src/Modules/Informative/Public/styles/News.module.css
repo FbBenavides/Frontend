@@ -1,0 +1,363 @@
+/* ═══════════════════════════════════════════════════
+   NEWS | Últimas noticias
+   Sección piedra (--stone). El título usa el global
+   section-title. Carrusel de scroll horizontal con
+   tarjetas blancas bordeadas: imagen superior, fecha
+   en verde, título serif itálico y excerpt muted.
+   ═══════════════════════════════════════════════════ */
+
+/* ── News | Sección contenedora (fondo piedra, sin clase global .section) ── */
+.news {
+  background: var(--stone);
+  padding: 4rem 0;
+  border-top: 1.5px solid var(--bone);
+}
+
+/* ── News | Wrapper interior centrado (equivalente a .section) ── */
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ── News | Encabezado: título izquierda + "Ver todas" derecha ── */
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ── News | Botón "Ver todas" ── */
+.verTodasBtn {
+  flex-shrink: 0;
+  padding: 0.5rem 1.1rem;
+  border: 1.5px solid var(--dk);
+  border-radius: 6px;
+  background: var(--dk);
+  font-family: var(--fn-d);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--paper);
+  cursor: pointer;
+  transition: border-color .18s, color .18s, background .18s;
+  white-space: nowrap;
+}
+
+.verTodasBtn:hover,
+.verTodasBtn:focus-visible,
+.verTodasBtn:active {
+  border-color: var(--g);
+  background: var(--g);
+  color: var(--paper);
+}
+
+/* ── News | Superficie del carrusel (espaciado tras el título) ── */
+.surface {
+  margin-top: 2.5rem;
+}
+
+/* ── News | Caja de estado (cargando / error / vacío) ── */
+.infoBox {
+  padding: 1.5rem 2rem;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--w);
+  border: 1.5px solid var(--bone);
+  border-radius: 10px;
+  font-family: var(--fn-s);
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--mid);
+  text-align: center;
+}
+
+/* ── News | Caja de estado | Variante error ── */
+.error {
+  border-color: rgba(185, 28, 28, 0.3);
+  color: #991b1b;
+}
+
+/* ═══════════════════════════════════════════════════
+   NEWS | Carrusel
+   Track con --cols variable, scroll-snap horizontal
+   oculto. Flechas absolutas deshabilitables.
+   ═══════════════════════════════════════════════════ */
+
+/* ── News | Carrusel | Contenedor relativo (ancla para flechas) ── */
+.carouselWrapper {
+  position: relative;
+}
+
+/* ── News | Carrusel | Track de scroll ── */
+.track {
+  --gap: 1.4rem;
+  --cols: 3;
+
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 4px 12px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── News | Carrusel | Track | Scrollbar oculto ── */
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── News | Carrusel | Track | Snap por tarjeta ── */
+.track > * {
+  scroll-snap-align: start;
+}
+
+/* ═══════════════════════════════════════════════════
+   NEWS | Barra de navegación editorial
+   Fila bajo el carrusel: flecha | progreso | contador | flecha
+   ═══════════════════════════════════════════════════ */
+
+/* ── News | Nav bar | Contenedor ── */
+.navBar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding: 0 4px;
+}
+
+/* ── News | Nav bar | Pista de progreso ── */
+.navProgressTrack {
+  flex: 1;
+  height: 2px;
+  background: var(--bone);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+/* ── News | Nav bar | Relleno de progreso animado ── */
+.navProgressFill {
+  height: 100%;
+  background: var(--g);
+  border-radius: 2px;
+  transition: width 0.35s ease;
+  min-width: 0;
+}
+
+/* ── News | Nav bar | Contador de página ── */
+.navCounter {
+  flex-shrink: 0;
+  font-family: var(--fn-d);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+  white-space: nowrap;
+  min-width: 4rem;
+  text-align: center;
+}
+
+/* ── News | Nav bar | Botón prev/next ── */
+.navArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 2px solid var(--mid);
+  border-radius: 5px;
+  background: transparent;
+  font-size: 1rem;
+  color: var(--dk);
+  cursor: pointer;
+  transition: border-color .18s, background .18s, color .18s, transform .15s;
+}
+
+/* ── News | Nav bar | Botón prev/next | Estado hover ── */
+.navArrow:hover {
+  border-color: var(--g);
+  background: var(--g);
+  color: var(--paper);
+  transform: scale(1.06);
+}
+
+/* ── News | Nav bar | Botón prev/next | Estado deshabilitado ── */
+.navArrow:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════
+   NEWS | Tarjeta de noticia
+   Blanca con borde --bone. Imagen superior con zoom
+   en hover, cuerpo editorial con fecha verde, título
+   serif itálico y excerpt muted con line-clamp.
+   ═══════════════════════════════════════════════════ */
+
+/* ── News | Tarjeta | Contenedor base ── */
+.card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 380px;
+  background: var(--w);
+  border: 1.5px solid var(--bone);
+  border-radius: 12px;
+  transition: border-color .25s, transform .2s, box-shadow .2s;
+}
+
+/* ── News | Tarjeta | Estado hover ── */
+.card:hover {
+  border-color: var(--g);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.08);
+}
+
+/* ── News | Tarjeta | Área de imagen ── */
+.thumb {
+  position: relative;
+  overflow: hidden;
+  height: 190px;
+  background: var(--dk3);
+  flex-shrink: 0;
+}
+
+/* ── News | Tarjeta | Imagen | <img> ── */
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+/* ── News | Tarjeta | Imagen | Zoom en hover de card ── */
+.card:hover .thumb img {
+  transform: scale(1.04);
+}
+
+/* ── News | Tarjeta | Imagen | Fallback sin imagen ── */
+.thumbLabel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--fn-s);
+  font-size: 0.8rem;
+  font-style: italic;
+  color: rgba(246, 244, 235, 0.45);
+}
+
+/* ── News | Tarjeta | Cuerpo de contenido ── */
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.6rem;
+  padding: 1.5rem 1.6rem 1.8rem;
+}
+
+/* ── News | Tarjeta | Cuerpo | Fecha de publicación ── */
+.date {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--g);
+  line-height: 1.3;
+}
+
+/* ── News | Tarjeta | Cuerpo | Título de la noticia ── */
+.title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+  font-family: var(--fn-s);
+  font-size: 1.05rem;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--dk);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ── News | Tarjeta | Cuerpo | Extracto del contenido ── */
+.excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  flex: 1;
+  margin: 0;
+  font-family: var(--fn-s);
+  font-size: 0.78rem;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--mid);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ═══════════════════════════════════════════════════
+   NEWS | Responsive
+   ═══════════════════════════════════════════════════ */
+
+/* ── News | Responsive | Tablet ≤ 960px ── */
+@media (max-width: 960px) {
+  .track {
+    --cols: 2;
+  }
+}
+
+/* ── News | Responsive | Desktop ≥ 961px — desplaza contenido tras el SectionIndicator ── */
+@media (min-width: 961px) {
+  .inner {
+    padding-left: 10rem;
+  }
+}
+
+/* ── News | Responsive | Móvil ≤ 768px ── */
+@media (max-width: 768px) {
+  .news {
+    padding: 3rem 0;
+  }
+
+  .inner {
+    padding: 0 1.2rem;
+  }
+
+  .track {
+    --cols: 1;
+  }
+}
+
+/* ── News | Responsive | Móvil pequeño ≤ 480px ── */
+@media (max-width: 480px) {
+  .card {
+    min-height: 340px;
+  }
+
+  .thumb {
+    height: 160px;
+  }
+}

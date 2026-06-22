@@ -1,0 +1,30 @@
+.send-campaign-button {
+  display: inline-flex;
+  align-items: center;
+}
+
+.send-campaign-button__btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  background: #52AC83;
+  color: white;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.send-campaign-button__btn:hover {
+  background: #449871;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(82, 172, 131, 0.3);
+}
+
+.send-campaign-button__btn:active {
+  transform: translateY(0);
+}

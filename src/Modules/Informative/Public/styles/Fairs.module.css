@@ -1,0 +1,388 @@
+/* ═══════════════════════════════════════════════════
+   FAIRS | Ferias locales
+   Sección piedra (--stone) con carrusel de scroll
+   horizontal. Tarjetas blancas bordeadas con título
+   serif, fila de ubicación, bloques de fecha y botón
+   "Participar" oscuro al pie de cada tarjeta.
+   ═══════════════════════════════════════════════════ */
+
+/* ── Fairs | Sección contenedora ── */
+.fairsSection {
+  background: transparent;
+}
+
+/* ── Fairs | Modificador de sección — carrusel activo ── */
+.fairsCarousel {
+  position: relative;
+}
+
+/* ── Fairs | Título de sección (complementa global section-title) ── */
+.fairsSectionTitle {
+  margin-bottom: 0.5rem;
+}
+
+/* ── Fairs | Tarjeta de estado (cargando / error / vacío) ── */
+.infoCard {
+  padding: 1.5rem 2rem;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  background: var(--w);
+  border: 1.5px solid var(--bone);
+  border-radius: 10px;
+  font-family: var(--fn-s);
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--mid);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ═══════════════════════════════════════════════════
+   FAIRS | Carrusel de scroll horizontal
+   Track con scroll-snap, flechas absolutas y
+   scrollbar mínimo en tono hueso
+   ═══════════════════════════════════════════════════ */
+
+/* ── Fairs | Carrusel | Contenedor relativo (ancla para flechas) ── */
+.fairsCarouselWrap {
+  position: relative;
+  padding: 0 46px;
+}
+
+/* ── Fairs | Carrusel | Track de scroll ── */
+.fairsCarouselTrack {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  margin-top: 1.5rem;
+  padding: 4px 4px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bone) transparent;
+}
+
+/* ── Fairs | Carrusel | Track | Scrollbar webkit ── */
+.fairsCarouselTrack::-webkit-scrollbar {
+  height: 4px;
+}
+
+/* ── Fairs | Carrusel | Track | Scrollbar thumb ── */
+.fairsCarouselTrack::-webkit-scrollbar-thumb {
+  background: var(--bone);
+  border-radius: 100px;
+}
+
+/* ── Fairs | Carrusel | Flecha de navegación ── */
+.fairsCarouselBtn {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1.5px solid var(--bone);
+  border-radius: 50%;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--dk);
+  background: var(--w);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background .2s, border-color .2s, color .2s;
+}
+
+/* ── Fairs | Carrusel | Flecha | Estado hover ── */
+.fairsCarouselBtn:hover {
+  background: var(--g);
+  border-color: var(--g);
+  color: var(--paper);
+  transform: translateY(-50%);
+}
+
+/* ── Fairs | Carrusel | Flecha anterior ── */
+.fairsCarouselBtnPrev {
+  left: 2px;
+}
+
+/* ── Fairs | Carrusel | Flecha siguiente ── */
+.fairsCarouselBtnNext {
+  right: 2px;
+}
+
+/* ═══════════════════════════════════════════════════
+   FAIRS | Tarjeta de feria
+   Blanca con borde --bone. Título serif itálico,
+   filas de datos con ícono SVG inline, bloques de
+   fecha y botón oscuro al pie.
+   ═══════════════════════════════════════════════════ */
+
+/* ── Fairs | Tarjeta | Contenedor base del carrusel ── */
+.fairsCarouselCard {
+  flex: 0 0 calc(33.333% - 16px);
+  max-width: calc(33.333% - 16px);
+  min-width: 280px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--w);
+  border: 1.5px solid var(--bone);
+  border-radius: 12px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color .25s, transform .2s, box-shadow .2s;
+}
+
+/* ── Fairs | Tarjeta | Estado hover ── */
+.fairsCarouselCard:hover,
+.fairsCarouselCard:focus-visible {
+  border-color: var(--g);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.07);
+}
+
+/* ── Fairs | Tarjeta | Variante "soft" (applied together with base card) ── */
+.fairsCardSoft {
+  background: var(--w);
+}
+
+/* ── Fairs | Tarjeta | Área de encabezado ── */
+.fairsSoftTop {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 1.5rem 1.5rem 0.6rem;
+}
+
+/* ── Fairs | Tarjeta | Encabezado | Nombre de la feria ── */
+.fairsSoftTitle {
+  margin: 0;
+  font-family: var(--fn-s);
+  font-size: 1.08rem;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--dk);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+/* ── Fairs | Tarjeta | Fila de dato con ícono SVG ── */
+.fairsSoftRow {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: 6px;
+  padding: 0.35rem 1.5rem;
+  min-width: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--mid);
+}
+
+/* ── Fairs | Tarjeta | Fila | Ícono SVG inline ── */
+.fairsSoftRow svg {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  fill: var(--g);
+}
+
+/* ── Fairs | Tarjeta | Fila | Texto de la fila ── */
+.fairsSoftRow span {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+/* ── Fairs | Tarjeta | Fecha única | Bloque contenedor ── */
+.fairsSoftDate {
+  margin: 0.5rem 1.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--stone);
+  border: 1px solid var(--bone);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+/* ── Fairs | Tarjeta | Fecha única | Ícono calendario ── */
+.fairsSoftDateIcon {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+/* ── Fairs | Tarjeta | Fecha única | SVG del ícono ── */
+.fairsSoftDateIcon svg {
+  width: 15px;
+  height: 15px;
+  fill: var(--mid);
+}
+
+/* ── Fairs | Tarjeta | Fecha única | Texto de la fecha ── */
+.fairsSoftDateText {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--dk);
+}
+
+/* ── Fairs | Tarjeta | Fecha única | Sub-texto (conteo) ── */
+.fairsSoftDateSub {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--fn-s);
+  font-size: 0.65rem;
+  font-style: italic;
+  color: var(--mid);
+}
+
+/* ── Fairs | Tarjeta | Múltiples fechas | Contenedor de chips ── */
+.fairsSoftDates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0.5rem 1.5rem 0;
+  min-width: 0;
+}
+
+/* ── Fairs | Tarjeta | Múltiples fechas | Chip individual ── */
+.fairsSoftChip {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.45rem 0.75rem;
+  background: var(--stone);
+  border: 1px solid var(--bone);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ── Fairs | Tarjeta | Chip | Fecha principal ── */
+.fairsSoftChipMain {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--dk);
+}
+
+/* ── Fairs | Tarjeta | Chip | Hora / subtexto ── */
+.fairsSoftChipSub {
+  font-size: 0.68rem;
+  line-height: 1.2;
+  color: var(--mid);
+}
+
+/* ── Fairs | Tarjeta | Conteo total de fechas ── */
+.fairsSoftDatesCount {
+  padding: 0.25rem 1.5rem 0.4rem;
+  font-family: var(--fn-s);
+  font-size: 0.65rem;
+  font-style: italic;
+  color: var(--faint);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ── Fairs | Tarjeta | Botón "Participar" ── */
+.fairsSoftCta {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto 1.5rem 1.5rem;
+  padding: 0.65rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--fn-d);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: var(--paper);
+  background: var(--dk);
+  cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+
+/* ── Fairs | Tarjeta | Botón | Estado hover ── */
+.fairsSoftCta:hover {
+  background: var(--g);
+  transform: translateY(-1px);
+}
+
+/* ── Fairs | Tarjeta | Botón | Estado activo ── */
+.fairsSoftCta:active {
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════════════
+   FAIRS | Responsive
+   ═══════════════════════════════════════════════════ */
+
+/* ── Fairs | Responsive | Tablet ≤ 960px ── */
+@media (max-width: 960px) {
+  .fairsCarouselCard {
+    flex: 0 0 calc(50% - 16px);
+    max-width: calc(50% - 16px);
+  }
+}
+
+/* ── Fairs | Responsive | Móvil ≤ 768px ── */
+@media (max-width: 768px) {
+  .fairsCarouselCard {
+    flex: 0 0 85%;
+    max-width: 85%;
+    min-width: unset;
+  }
+
+  .fairsCarouselBtn {
+    display: none;
+  }
+
+  .fairsCarouselWrap {
+    padding: 0;
+  }
+}
+
+/* ── Fairs | Responsive | Móvil pequeño ≤ 480px ── */
+@media (max-width: 480px) {
+  .fairsCarouselCard {
+    flex: 0 0 90%;
+    max-width: 90%;
+  }
+
+  .fairsSoftTop {
+    padding: 1.2rem 1.2rem 0.5rem;
+  }
+
+  .fairsSoftRow,
+  .fairsSoftDates,
+  .fairsSoftDatesCount {
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+
+  .fairsSoftDate {
+    margin-left: 1.2rem;
+    margin-right: 1.2rem;
+  }
+
+  .fairsSoftCta {
+    margin-left: 1.2rem;
+    margin-right: 1.2rem;
+  }
+}

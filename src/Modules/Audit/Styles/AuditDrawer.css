@@ -1,0 +1,227 @@
+/* ── Contenedor del modal ── */
+.audit-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ── Header: avatar + nombre + badges ── */
+.audit-modal__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-strong, #d1d5db);
+}
+
+.audit-modal__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.audit-modal__user-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.audit-modal__user-name {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--t1);
+  margin: 0 0 0.5rem 0;
+  overflow-wrap: break-word;
+}
+
+.audit-modal__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ── Grid de info (fecha, ID) ── */
+.audit-modal__info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--bg);
+  border: 1px solid var(--border-strong, #d1d5db);
+  border-radius: 8px;
+}
+
+.audit-modal__info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.audit-modal__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--t2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.audit-modal__value {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--t1);
+}
+
+/* ── Sección de cambios ── */
+.audit-modal__changes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ── Guardado sin modificaciones ── */
+.audit-modal__no-changes {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--bg);
+  border: 1px solid var(--border-strong, #d1d5db);
+  border-left: 3px solid #f59e0b;
+  border-radius: 8px;
+  color: var(--t2);
+}
+
+.audit-modal__no-changes svg {
+  flex-shrink: 0;
+  color: #f59e0b;
+  margin-top: 1px;
+}
+
+.audit-modal__no-changes-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--t1);
+  margin: 0 0 0.2rem 0;
+}
+
+.audit-modal__no-changes-desc {
+  font-size: 0.8125rem;
+  color: var(--t2);
+  margin: 0;
+}
+
+/* ── Sin datos de cambio ── */
+.audit-drawer__no-data {
+  padding: 0.75rem 1rem;
+  background: var(--bg);
+  border: 1px dashed var(--border-strong, #d1d5db);
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  color: var(--t2);
+  font-style: italic;
+  text-align: center;
+}
+
+/* ── Bloques de valores (anterior / nuevo) ── */
+.audit-drawer__value-block { margin-top: 0; }
+
+.audit-drawer__value-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--t2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.audit-data-box {
+  background: var(--bg);
+  border: 1px solid var(--border-strong, #d1d5db);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.audit-data-box--new {
+}
+
+.audit-data-box--empty {
+  padding: 0.75rem 1rem;
+  font-size: 0.8125rem;
+  color: var(--t2);
+  font-style: italic;
+}
+
+.audit-data-box__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.5rem 0.875rem;
+  border-bottom: 1px solid var(--border-strong, #d1d5db);
+  font-size: 0.8125rem;
+}
+
+.audit-data-box__row:last-child { border-bottom: none; }
+
+.audit-data-box__key {
+  color: var(--t2);
+  flex-shrink: 0;
+  min-width: 100px;
+}
+
+.audit-data-box__val {
+  color: var(--t1);
+  font-weight: 600;
+  text-align: right;
+  word-break: break-word;
+}
+
+/* el verde ahora se aplica solo a filas --changed, no al bloque completo */
+
+/* ── Botón PDF de registro individual ── */
+.audit-record-pdf-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.875rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid #fecaca;
+  background-color: #fef2f2;
+  color: #dc2626;
+  white-space: nowrap;
+  flex-shrink: 0;
+  position: relative;
+}
+.audit-record-pdf-btn svg { width: 1rem; height: 1rem; }
+.audit-record-pdf-btn:hover:not(:disabled) { background-color: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
+.audit-record-pdf-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.audit-record-pdf-btn.loading { padding-right: 2.5rem; }
+.audit-record-pdf-btn.loading::after {
+  content: '';
+  position: absolute;
+  right: 0.75rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid transparent;
+  border-top-color: #dc2626;
+  border-radius: 50%;
+  animation: audit-spin 1s linear infinite;
+}
+@keyframes audit-spin { to { transform: rotate(360deg); } }
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .audit-modal__info-grid { grid-template-columns: 1fr; }
+  .audit-data-box__row { flex-direction: column; align-items: flex-start; gap: 0.125rem; }
+  .audit-data-box__key { min-width: 0; }
+  .audit-data-box__val { text-align: left; word-break: break-all; }
+}

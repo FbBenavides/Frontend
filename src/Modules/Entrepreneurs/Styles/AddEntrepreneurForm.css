@@ -1,0 +1,695 @@
+/* AddEntrepreneurForm.css */
+:root {
+  --primary-color-start: #059669;
+  --primary-color-end: #047857;
+  --secondary-color-start: #667eea;
+  --secondary-color-end: #764ba2;
+  --text-color-primary: #1f2937;
+  --text-color-secondary: #6b7280;
+  --text-color-required: #dc2626;
+  --background-light: #f8fafc;
+  --background-header: #e2e8f0;
+  --border-color-light: #d1d5db;
+  --border-color-medium: #e5e7eb;
+  --focus-color: #52AC83;
+  --focus-box-shadow: rgba(82, 172, 131, 0.15);
+  --border-radius-small: 0.25rem;
+  --border-radius-medium: 0.5rem;
+  --border-radius-large: 0.75rem;
+  --border-radius-extra-large: 1rem;
+}
+
+.add-entrepreneur-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 100%;
+  overflow-y: auto;
+  max-height: 100%;
+  padding-right: 1rem;
+}
+
+.add-entrepreneur-form__progress {
+  margin-bottom: 2rem;
+}
+
+.add-entrepreneur-form__progress-bar {
+  width: 100%;
+  height: var(--border-radius-small);
+  background-color: var(--border-color-medium);
+  border-radius: var(--border-radius-small);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.add-entrepreneur-form__progress-fill {
+  height: 100%;
+  background: #52AC83;
+  border-radius: var(--border-radius-small);
+  transition: width 0.3s ease-in-out;
+}
+
+.add-entrepreneur-form__steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.add-entrepreneur-form__step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.add-entrepreneur-form__step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: var(--border-color-medium);
+  color: var(--text-color-secondary);
+  font-weight: 600;
+  font-size: 0.875rem;
+  flex-shrink: 0;
+}
+
+.add-entrepreneur-form__step--active .add-entrepreneur-form__step-number {
+  background: #52AC83;
+  color: white;
+}
+
+.add-entrepreneur-form__step-label {
+  font-size: 0.875rem;
+  color: var(--text-color-secondary);
+  font-weight: 500;
+}
+
+.add-entrepreneur-form__step--active .add-entrepreneur-form__step-label {
+  color: #52AC83;
+  font-weight: 600;
+}
+
+/* Form */
+.add-entrepreneur-form__form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.add-entrepreneur-form__step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.add-entrepreneur-form__step-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  border-radius: var(--border-radius-extra-large);
+  border: 1px solid #e2e8f0;
+}
+
+.add-entrepreneur-form__step-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  background: #52AC83;
+  color: white;
+  border-radius: var(--border-radius-large);
+  flex-shrink: 0;
+}
+
+.add-entrepreneur-form__step-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.add-entrepreneur-form__step-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-color-primary);
+  margin: 0 0 0.25rem 0;
+}
+
+.add-entrepreneur-form__step-description {
+  font-size: 0.875rem;
+  color: var(--text-color-secondary);
+  margin: 0;
+}
+
+.add-entrepreneur-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+
+.add-entrepreneur-form__label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.add-entrepreneur-form__required {
+  color: var(--text-color-required);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-left: 0.125rem;
+}
+
+/* ---- Leyenda campo obligatorio ---- */
+.add-entrepreneur-form__required-legend {
+  font-size: 0.78rem;
+  color: var(--text-color-secondary);
+  margin: 0 0 0 auto;
+  align-self: flex-start;
+  text-align: right;
+}
+
+.add-entrepreneur-form__input-wrapper {
+  position: relative;
+}
+
+.add-entrepreneur-form__icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  z-index: 1;
+}
+
+.add-entrepreneur-form__icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.add-entrepreneur-form__input,
+.add-entrepreneur-form__textarea,
+.add-entrepreneur-form__select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color-light);
+  border-radius: var(--border-radius-medium);
+  font-size: 0.875rem;
+  transition: all 0.2s ease-in-out;
+  background-color: white;
+}
+
+.add-entrepreneur-form__input--with-icon {
+  padding-left: 2.5rem;
+}
+
+.add-entrepreneur-form__input:focus,
+.add-entrepreneur-form__textarea:focus,
+.add-entrepreneur-form__select:focus {
+  outline: none;
+  border-color: #52AC83;
+  box-shadow: 0 0 0 3px rgba(82, 172, 131, 0.2);
+  transform: translateY(-1px);
+}
+
+.add-entrepreneur-form__input--textarea {
+  resize: vertical;
+  min-height: 4rem;
+}
+
+.add-entrepreneur-form__select {
+  cursor: pointer;
+}
+
+.add-entrepreneur-form__error-text {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-color-required);
+  margin-top: 0.25rem;
+}
+
+.add-entrepreneur-form__help-text {
+  font-size: 0.875rem;
+  color: var(--text-color-secondary);
+  margin: 0 0 1rem 0;
+}
+
+
+/* Field info styling */
+.add-entrepreneur-form__field-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.25rem;
+  gap: 1rem;
+}
+
+.add-entrepreneur-form__min-length {
+  font-size: 0.75rem;
+  color: #6b7280;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.add-entrepreneur-form__character-count {
+  font-size: 0.75rem;
+  color: #6b7280;
+  text-align: right;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.add-entrepreneur-form__character-count--warning {
+  color: #d97706;
+}
+
+.add-entrepreneur-form__character-count--error {
+  color: #dc2626;
+}
+
+/* Section styling */
+.add-entrepreneur-form__section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color-medium);
+}
+
+.add-entrepreneur-form__section-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-color-primary);
+  margin: 0 0 0.5rem 0;
+}
+
+.add-entrepreneur-form__section-description {
+  font-size: 0.875rem;
+  color: var(--text-color-secondary);
+  margin: 0 0 0.5rem 0;
+  line-height: 1.5;
+}
+
+.add-entrepreneur-form__image-hint {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin: 0 0 1.25rem 0;
+  padding: 0.35rem 0.75rem;
+  background-color: #f3f4f6;
+  border-left: 3px solid #d1d5db;
+  border-radius: 0 4px 4px 0;
+}
+
+.add-entrepreneur-form__images-section {
+  margin-top: 1rem;
+}
+
+.add-entrepreneur-form__image-uploads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.add-entrepreneur-form__image-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.add-entrepreneur-form__image-upload-box {
+ position: relative;
+  aspect-ratio: 1;
+  border: 2px dashed var(--border-color-light);
+  border-radius: var(--border-radius-large);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f9fafb;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.2s ease-in-out, background-color 0.2s ease-in-out;
+}
+
+.add-entrepreneur-form__image-upload-box:hover {
+  border-color: #52AC83;
+  background-color: #f3f4f6;
+}
+
+.add-entrepreneur-form__image-upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--text-color-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  pointer-events: none; 
+}
+
+.add-entrepreneur-form__image-upload-label:hover {
+  color: #52AC83;
+}
+
+.add-entrepreneur-form__image-upload-label svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.add-entrepreneur-form__image-input {
+  display: none !important;
+}
+
+.add-entrepreneur-form__image-preview {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.add-entrepreneur-form__image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--border-radius-large);
+}
+
+.add-entrepreneur-form__image-remove {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.add-entrepreneur-form__image-remove:hover {
+  background-color: var(--text-color-required);
+}
+
+.add-entrepreneur-form__image-remove svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.add-entrepreneur-form__step-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.add-entrepreneur-form__cancel-btn,
+.add-entrepreneur-form__back-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: white;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.add-entrepreneur-form__cancel-btn:hover,
+.add-entrepreneur-form__back-btn:hover {
+  background-color: #f9fafb;
+  border-color: #9ca3af;
+  color: #374151;
+}
+
+.add-entrepreneur-form__next-btn,
+.add-entrepreneur-form__submit-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 2rem;
+  background: #52AC83;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease-in-out;
+  font-size: 0.875rem;
+}
+
+.add-entrepreneur-form__next-btn:hover:not(:disabled),
+.add-entrepreneur-form__submit-btn:hover:not(:disabled) {
+  background: #449871;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.15);
+}
+
+.add-entrepreneur-form__submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.add-entrepreneur-form__submit-btn--loading {
+  background: #9ca3af;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.add-entrepreneur-form__back-btn svg,
+.add-entrepreneur-form__next-btn svg,
+.add-entrepreneur-form__submit-btn svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.add-entrepreneur-form__loading-spinner {
+  animation: spin 1s linear infinite;
+  width: 1rem;
+  height: 1rem;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Dark mode ── */
+[data-theme="dark"] .add-entrepreneur-form__progress-bar { background-color: rgba(255,255,255,0.1); }
+[data-theme="dark"] .add-entrepreneur-form__step-number {
+  background-color: #3a3a3c;
+  color: #6e6e73;
+}
+[data-theme="dark"] .add-entrepreneur-form__step--active .add-entrepreneur-form__step-number {
+  background: #52AC83;
+  color: white;
+}
+[data-theme="dark"] .add-entrepreneur-form__step-label { color: #6e6e73; }
+[data-theme="dark"] .add-entrepreneur-form__step--active .add-entrepreneur-form__step-label { color: #52AC83; }
+[data-theme="dark"] .add-entrepreneur-form__step-header {
+  background: linear-gradient(135deg, #2c2c2e 0%, #3a3a3c 100%);
+  border-color: rgba(255,255,255,0.07);
+}
+[data-theme="dark"] .add-entrepreneur-form__step-title { color: #f5f5f7; }
+[data-theme="dark"] .add-entrepreneur-form__step-description { color: #8e8e93; }
+[data-theme="dark"] .add-entrepreneur-form__label { color: #8e8e93; }
+[data-theme="dark"] .add-entrepreneur-form__input,
+[data-theme="dark"] .add-entrepreneur-form__textarea,
+[data-theme="dark"] .add-entrepreneur-form__select {
+  background-color: #1c1c1e;
+  border-color: rgba(255,255,255,0.1);
+  color: #f5f5f7;
+}
+[data-theme="dark"] select.add-entrepreneur-form__select { color-scheme: dark; }
+[data-theme="dark"] select.add-entrepreneur-form__select option {
+  background-color: #1c1c1e;
+  color: #f5f5f7;
+}
+[data-theme="dark"] .add-entrepreneur-form__help-text { color: #6e6e73; }
+[data-theme="dark"] .add-entrepreneur-form__required-legend { color: #6e6e73; }
+[data-theme="dark"] .add-entrepreneur-form__min-length { color: #6e6e73; }
+[data-theme="dark"] .add-entrepreneur-form__character-count { color: #6e6e73; }
+[data-theme="dark"] .add-entrepreneur-form__section { border-top-color: rgba(255,255,255,0.1); }
+[data-theme="dark"] .add-entrepreneur-form__section-title { color: #f5f5f7; }
+[data-theme="dark"] .add-entrepreneur-form__section-description { color: #8e8e93; }
+[data-theme="dark"] .add-entrepreneur-form__image-hint { background-color: #2c2c2e; border-left-color: #48484a; color: #8e8e93; }
+[data-theme="dark"] .add-entrepreneur-form__input:focus,
+[data-theme="dark"] .add-entrepreneur-form__textarea:focus,
+[data-theme="dark"] .add-entrepreneur-form__select:focus {
+  border-color: #52AC83;
+  box-shadow: 0 0 0 3px rgba(82, 172, 131, 0.35);
+}
+[data-theme="dark"] .add-entrepreneur-form__image-upload-box {
+  background-color: #1c1c1e;
+  border-color: rgba(255,255,255,0.15);
+}
+[data-theme="dark"] .add-entrepreneur-form__image-upload-box:hover {
+  border-color: #52AC83;
+  background-color: #2c2c2e;
+}
+[data-theme="dark"] .add-entrepreneur-form__image-upload-label { color: #8e8e93; }
+[data-theme="dark"] .add-entrepreneur-form__step-actions { border-top-color: rgba(255,255,255,0.1); }
+[data-theme="dark"] .add-entrepreneur-form__cancel-btn,
+[data-theme="dark"] .add-entrepreneur-form__back-btn {
+  background-color: #2c2c2e;
+  border-color: rgba(255,255,255,0.1);
+  color: #8e8e93;
+}
+[data-theme="dark"] .add-entrepreneur-form__cancel-btn:hover,
+[data-theme="dark"] .add-entrepreneur-form__back-btn:hover {
+  background-color: #3a3a3c;
+  color: #d1d1d6;
+}
+
+.add-entrepreneur-form__prev-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: white;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  font-size: 0.875rem;
+}
+
+.add-entrepreneur-form__prev-btn:hover {
+  background-color: #f9fafb;
+  border-color: #9ca3af;
+  color: #374151;
+}
+
+.add-entrepreneur-form__prev-btn svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.add-entrepreneur-form__navigation-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .add-entrepreneur-form__row {
+    grid-template-columns: 1fr;
+  }
+
+  .add-entrepreneur-form__step-header {
+    flex-direction: column;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .add-entrepreneur-form__step-actions {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .add-entrepreneur-form__navigation-buttons {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .add-entrepreneur-form__cancel-btn,
+  .add-entrepreneur-form__back-btn,
+  .add-entrepreneur-form__next-btn,
+  .add-entrepreneur-form__submit-btn,
+  .add-entrepreneur-form__prev-btn {
+    width: auto;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .add-entrepreneur-form__image-uploads {
+    grid-template-columns: 1fr;
+  }
+
+  .add-entrepreneur-form__steps {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .add-entrepreneur-form__field-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+  
+  .add-entrepreneur-form__character-count {
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .add-entrepreneur-form {
+    gap: 1.5rem;
+  }
+
+  .add-entrepreneur-form__fields {
+    gap: 1rem;
+  }
+
+  .add-entrepreneur-form__navigation-buttons {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .add-entrepreneur-form__back-btn,
+  .add-entrepreneur-form__prev-btn,
+  .add-entrepreneur-form__next-btn,
+  .add-entrepreneur-form__submit-btn {
+    width: 100%;
+  }
+
+  .add-entrepreneur-form__step-header {
+    padding: 0.75rem;
+  }
+
+  .add-entrepreneur-form__step-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .add-entrepreneur-form__step-title {
+    font-size: 1.125rem;
+  }
+
+  .add-entrepreneur-form__input {
+    padding: 0.75rem;
+    font-size: 0.85rem;
+  }
+  
+  .add-entrepreneur-form__input--with-icon {
+    padding-left: 2.5rem;
+  }
+  
+  .add-entrepreneur-form__icon svg {
+    height: 1.1rem;
+    width: 1.1rem;
+  }
+}
